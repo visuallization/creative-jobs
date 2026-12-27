@@ -9,8 +9,9 @@ function validQuality(q,pay){
 }
 
 function valid(r){
- if(!Array.isArray(r)||r.length!==12)return false
- const [title,company,city,type,pay,field,quality,logo,bg,color,description,url]=r
+ if(!Array.isArray(r)||r.length!==13)return false
+ const [title,company,city,type,pay,field,quality,logo,bg,color,description,url,weekly]=r
+ if(weekly&&(!/part-time/i.test(type)||weekly.length>80||!/[0-9]/.test(weekly)||!weekly.includes("h/week")))return false
  return r.every((v,i)=>[5,6].includes(i)||typeof v==='string'&&v.length<1800&&!/[<>]/.test(v))&&
  title&&company&&description&&['Vienna','Innsbruck'].includes(city)&&[1,2,3,4,5,6,7].includes(field)&&validQuality(quality,pay)&&
  [bg,color].every(c=>/^(#[0-9a-f]{6}|white|black)$/i.test(c))&&/^https:\/\/[^"'<>\s\\]+$/.test(url)&&URL.canParse(url)

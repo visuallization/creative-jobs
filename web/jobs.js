@@ -69,7 +69,7 @@ list.innerHTML=''
 let count=0, shown=0
 const pending=[]
 jobs.map(row=>({row,a:assess(row,jobs)})).sort((x,y)=>quality?y.a.score-x.a.score:0).forEach(({row,a})=>{
-let [title,co,city,type,pay,field,,logo,bg,color,desc,url]=row
+let [title,co,city,type,pay,field,,logo,bg,color,desc,url,weekly]=row
 let good=a.high
 let [c,d]=selects
 if(only&&!marks.has(url)||quality&&!good||c.selectedIndex&&city!==c.value||d.selectedIndex&&!(field & (1<<(d.selectedIndex-1)))||hours&&!type.toLowerCase().includes(hours.toLowerCase()))return
@@ -79,7 +79,8 @@ let card=document.createElement('article')
 let mark='<div class=logo style="background:'+bg+';color:'+color+'">'+logo+'</div>'
 let badge='<span class="badge '+(good?'':'regular')+'">'+(good?icon('star')+'High quality · ':'')+a.score+'/100</span>'
 if(fresh.includes(url))badge='<span class="badge" style="background:#baf3da" title="Added in the latest check">New</span>'+badge
-let info='<div class=meta><strong>'+co+'</strong>'+[['pin',city],['bag',type],['cash',pay]].map(([k,v])=>v?'<span>'+icon(k)+v+'</span>':'').join('')+'</div>'
+const schedule=type.toLowerCase().includes('part-time')?'<span class="weekly">'+(weekly||'Hours not listed')+'</span>':''
+let info='<div class=meta><strong>'+co+'</strong>'+[['pin',city],['bag',type],['cash',pay]].map(([k,v])=>v?'<span>'+icon(k)+v+(k==='bag'?schedule:'')+'</span>':'').join('')+'</div>'
 if(a.included)info=info.replace('</strong>','</strong><span class="stars" title="Employee satisfaction on kununu">★ '+a.review.score.toFixed(1)+' / 5 · kununu</span>')
 card.innerHTML=mark+'<div class=details><div class=line><button class=title>'+title+'</button>'+badge+'</div>'+info+(good?'<div class="reason">'+a.reason+'</div>':'')+'</div><button class=save aria-label="Save '+title+'" aria-pressed="'+marks.has(url)+'">'+icon('mark')+'</button>'+icon('arrow')
 card.onclick=e=>{
