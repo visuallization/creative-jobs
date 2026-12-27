@@ -1,6 +1,166 @@
 {
   "jobs": [
     [
+      "Art Director",
+      "W1 Omnichannel Marketing",
+      "Vienna",
+      "Full-time",
+      "€3,600+ / month",
+      5,
+      {
+        "ratings": [
+          4,
+          5,
+          5,
+          4,
+          3
+        ],
+        "notes": [
+          "Develop campaign concepts independently and carry them through production.",
+          "W1 shows how a workshop led to new positioning, messaging and a visual identity for VSG Direkt across web and social.",
+          "Combine interactive Figma prototypes, outdoor motion graphics, print and social campaigns for consumer and business audiences.",
+          "Flexible hours and home working on a 38-hour contract without an all-in arrangement.",
+          "Ongoing training is available."
+        ],
+        "sample": "https://www.w1.at/de/repositionierung-der-vsg-direkt",
+        "annual": 50400,
+        "kununu": {
+          "score": 4.6,
+          "count": 8,
+          "url": "https://www.kununu.com/at/w1-omnichannel-marketing1/kommentare",
+          "checked": "2026-12-26"
+        }
+      },
+      "W1",
+      "#faff87",
+      "black",
+      "Design campaigns across print, digital and outdoor media, including interactive prototypes and motion graphics. The 38-hour week includes a home office option. German and English at B2 required.",
+      "https://www.karriere.at/jobs/10043214",
+      "",
+      "Mid-level",
+      "W1 asks for 3–5 years of agency experience."
+    ],
+    [
+      "Product Designer",
+      "Eversports",
+      "Vienna",
+      "Full-time",
+      "€55,000+ / year",
+      4,
+      {
+        "ratings": [
+          4,
+          4,
+          4,
+          5,
+          3
+        ],
+        "notes": [
+          "Research user needs, prototype flows, run usability tests and develop the design system.",
+          "Eversports Manager connects booking calendars, payments and studio performance reports in a shared interface.",
+          "Design for both sports providers managing their businesses and people booking activities.",
+          "Hybrid 35-hour week with an extra day off every second week and a monthly sports budget.",
+          "A quarterly Day to Explore gives staff time for independent learning."
+        ],
+        "sample": "https://www.eversportsmanager.com/de-DE/management-tools",
+        "annual": 55000,
+        "kununu": {
+          "score": 4,
+          "count": 48,
+          "url": "https://www.kununu.com/at/eversport1/kommentare",
+          "checked": "2026-12-26"
+        }
+      },
+      "EV",
+      "#b4e3ff",
+      "black",
+      "Research how people find activities and how studios manage them. Test designs with users and refine the shared interface components. Hybrid, 35 hours per week. Fluent English required, German a plus.",
+      "https://devjobs.at/job/f5cc1a113d37fc34f64f9420c0a6ba92",
+      "",
+      "Mid-level",
+      "At least four years in digital product UX/UI design."
+    ],
+    [
+      "Creative Producer – Video, Photography & Design",
+      "KISSA Tea",
+      "Vienna",
+      "Full-time",
+      "€40,000+ / year",
+      1,
+      {
+        "ratings": [
+          5,
+          3,
+          4,
+          2,
+          5
+        ],
+        "notes": [
+          "Take campaign ideas from moodboards through shoots, editing and approval.",
+          "The shop uses consistent pack designs and product photography to distinguish the Basic, Beauty and Focus matcha sets.",
+          "Create packaging, ads, print and trade fair graphics alongside photos and video.",
+          "Vienna office with a €50 monthly lunch credit from month seven.",
+          "Personalised onboarding, coaching and a €500 annual learning budget."
+        ],
+        "sample": "https://kissatea.com/",
+        "annual": 40000,
+        "kununu": {
+          "score": 2.8,
+          "count": 25,
+          "url": "https://www.kununu.com/at/kissa-tea2/kommentare",
+          "checked": "2026-12-26"
+        }
+      },
+      "KT",
+      "#cbefae",
+      "black",
+      "Create packaging and campaign graphics for a matcha brand and plan and shoot its photos and videos. Apply with a CV, portfolio, video of up to three minutes, salary expectation and earliest start date. Fluent German and English required.",
+      "https://aiya-europe.jobs.personio.de/job/2893180?language=de",
+      "",
+      "Mid-level",
+      "Around three years of photography, video production and graphic design experience."
+    ],
+    [
+      "Digital Journey Design Internship – UX Analytics",
+      "Magenta Telekom",
+      "Vienna",
+      "Part-time",
+      "€2,775.28 / month (FTE, 38.5 h)",
+      4,
+      {
+        "ratings": [
+          2,
+          3,
+          3,
+          3,
+          null
+        ],
+        "notes": [
+          "Build reports and recommend changes to journey designers and product owners.",
+          "Mein Magenta shows the self-service experience for checking usage and downloading invoices.",
+          "Investigate conversion barriers and behaviour across the shop and self-service portals.",
+          "The 15-hour internship combines office and remote work.",
+          ""
+        ],
+        "sample": "https://www.magenta.at/hilfe-service/mein-magenta",
+        "annual": null,
+        "kununu": {
+          "score": 4,
+          "count": 1239,
+          "url": "https://www.kununu.com/at/magentatelekom/kommentare",
+          "checked": "2026-12-26"
+        }
+      },
+      "MT",
+      "#ffbbdf",
+      "black",
+      "Spend two years studying where customers get stuck online. This role focuses on behavioural data, dashboards and UX recommendations. Applicants must be enrolled in a related computing or data degree and speak German and English. The salary shown is for full-time hours.",
+      "https://www.karriere.at/jobs/7927133",
+      "15 h/week",
+      "Internship",
+      ""
+    ],
+    [
       "Product Designer",
       "Ketryx",
       "Vienna",
@@ -28,7 +188,7 @@
           "score": 3.4,
           "count": 7,
           "url": "https://www.kununu.com/at/ketryx1/kommentare",
-          "checked": "2026-12-24"
+          "checked": "2026-12-26"
         }
       },
       "KX",
@@ -218,7 +378,7 @@
           "score": 4.7,
           "count": 24,
           "url": "https://www.kununu.com/at/dotsandlines1/kommentare",
-          "checked": "2026-12-24"
+          "checked": "2026-12-26"
         }
       },
       "d&l",
@@ -264,46 +424,6 @@
       "",
       "Senior",
       ""
-    ],
-    [
-      "Product Designer",
-      "Innerspace",
-      "Innsbruck",
-      "Full-time",
-      "€50,000+ / year",
-      4,
-      {
-        "ratings": [
-          4,
-          4,
-          4,
-          3,
-          2
-        ],
-        "notes": [
-          "Design workflows and maintain the design system.",
-          "The cleanroom simulator turns procedural training into interactive practice.",
-          "Translate pharmaceutical process data into usable tools.",
-          "Flexible hours and a transport package.",
-          "English and German courses."
-        ],
-        "sample": "https://www.innerspace.eu/app/uploads/2026/08/Innerspace_Frame-by-Frame%C2%AE_Product_Guide.pdf#page=14",
-        "annual": 50000,
-        "kununu": {
-          "score": 4.4,
-          "count": 21,
-          "url": "https://www.kununu.com/at/innerspace/kommentare",
-          "checked": "2026-12-23"
-        }
-      },
-      "IS",
-      "#c5eee7",
-      "black",
-      "Turn pharmaceutical manufacturing data into intuitive workflows and product views. Collaborate with domain experts and maintain a shared design system.",
-      "https://innerspace.jobs.personio.de/job/2863184?language=en",
-      "",
-      "Not specified",
-      "B2B software design experience requested, with no minimum duration."
     ],
     [
       "Digital Advertising Designer",
@@ -483,7 +603,7 @@
           "score": 3.3,
           "count": 4,
           "url": "https://www.kununu.com/at/raiffeisen-digital/kommentare",
-          "checked": "2026-12-23"
+          "checked": "2026-12-26"
         }
       },
       "RD",
@@ -909,8 +1029,8 @@
       "LOOP",
       "#181818",
       "white",
-      "Build brand identities, campaigns and digital content from initial concept through production. Hybrid work with daily choice of office or home. The salary is the Austrian full-time starting rate.",
-      "https://apply.workable.com/followloop/j/4EC762E3DA",
+      "Build brand identities, campaigns and digital content from initial concept through production. Hybrid work with daily choice of office or home. The salary is the Austrian full-time starting rate. LOOP accepts applications by email while its form is offline.",
+      "https://www.agentur-loop.com/careers/digital-brand-designer",
       "",
       "Mid-level",
       "The employer lists the role as experienced."
@@ -943,7 +1063,7 @@
           "score": 4.1,
           "count": 12,
           "url": "https://www.kununu.com/at/tourismusverband-innsbruck-seine-feriendoerfer1/kommentare",
-          "checked": "2026-12-23"
+          "checked": "2026-12-26"
         }
       },
       "INNS’",
@@ -1018,7 +1138,7 @@
           "score": 4,
           "count": 3,
           "url": "https://www.kununu.com/at/comm-communication-agency/kommentare",
-          "checked": "2026-12-23"
+          "checked": "2026-12-26"
         }
       },
       "C.",
@@ -1146,8 +1266,8 @@
       "No seniority level or minimum years listed."
     ]
   ],
-  "checked": "2026-12-24",
-  "revision": 9,
+  "checked": "2026-12-26",
+  "revision": 10,
   "listingDates": {
     "https://at.linkedin.com/jobs/view/motion-design-senior-art-director-m-w-x-at-media-apparat-phq-gmbh-4493648599": {
       "firstSeen": "2026-12-23",
@@ -1155,12 +1275,11 @@
       "precision": "week"
     },
     "https://www.dotsandlines.io/en/jobs/senior-ux-ui-designer/": {
-      "firstSeen": "2026-12-23"
+      "firstSeen": "2026-12-23",
+      "posted": "2026-12-26",
+      "precision": "day"
     },
     "https://www.intheheadroom.com/we-are-hiring/#senior-designer": {
-      "firstSeen": "2026-12-23"
-    },
-    "https://innerspace.jobs.personio.de/job/2863184?language=en": {
       "firstSeen": "2026-12-23"
     },
     "https://jobs.derstandard.at/detail/3872e81f-2001-3f76-a444-3962fd1e18ea": {
@@ -1220,9 +1339,6 @@
     "https://devjobs.at/job/5849e826d381e6c25029e5e562f72538": {
       "firstSeen": "2026-12-23"
     },
-    "https://apply.workable.com/followloop/j/4EC762E3DA": {
-      "firstSeen": "2026-12-23"
-    },
     "https://www.innsbruck-tourismus.at/jobs/offene-stellen/102-grafikerin.html": {
       "firstSeen": "2026-12-23"
     },
@@ -1258,12 +1374,32 @@
       "firstSeen": "2026-12-23",
       "posted": "2026-12-17",
       "precision": "day"
+    },
+    "https://www.agentur-loop.com/careers/digital-brand-designer": {
+      "firstSeen": "2026-12-23"
+    },
+    "https://www.karriere.at/jobs/10043214": {
+      "firstSeen": "2026-12-26",
+      "posted": "2026-12-24",
+      "precision": "day"
+    },
+    "https://devjobs.at/job/f5cc1a113d37fc34f64f9420c0a6ba92": {
+      "firstSeen": "2026-12-26"
+    },
+    "https://aiya-europe.jobs.personio.de/job/2893180?language=de": {
+      "firstSeen": "2026-12-26"
+    },
+    "https://www.karriere.at/jobs/7927133": {
+      "firstSeen": "2026-12-26",
+      "posted": "2026-12-25",
+      "precision": "day"
     }
   },
   "fresh": [
-    "https://job-boards.greenhouse.io/ketryx/jobs/5497766008",
-    "https://www.bttr.agency/jobs/",
-    "https://aviloo-gmbh.jobs.personio.de/job/2901400?language=en",
-    "https://www.wrco.co/career/ux-ui-designer-%28mid-level%29"
-  ]
+    "https://www.karriere.at/jobs/10043214",
+    "https://devjobs.at/job/f5cc1a113d37fc34f64f9420c0a6ba92",
+    "https://aiya-europe.jobs.personio.de/job/2893180?language=de",
+    "https://www.karriere.at/jobs/7927133"
+  ],
+  "deadlines": {}
 }
