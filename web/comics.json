@@ -1,5 +1,39 @@
 {
-  "revision": 3,
+  "revision": 4,
+  "deadlines": {
+    "https://www.twine.net/projects/b9xlj0-its-interior-art-for-a-dungeons-and-dragons-rpg-adventure-comic-illustrator-remote-job": {
+      "date": "2026-12-25",
+      "estimated": true
+    },
+    "https://www.twine.net/projects/b9y3p0-searching-childrens-book-watercolour-illustrator-book-illustrator-remote-job": {
+      "date": "2026-12-30",
+      "estimated": true
+    },
+    "https://www.twine.net/projects/b9xs40-urgent-comic-book-artist-for-superhero-story-comic-illustrator-remote-job": {
+      "date": "2026-12-27",
+      "estimated": true
+    },
+    "https://www.twine.net/projects/b9y4u0-urgent-hand-painted-hand-drawn-custom-portrait-artists-24-hour-turnaround-ongoing-illustrator-remote-job": {
+      "date": "2026-12-31",
+      "estimated": true
+    },
+    "https://www.twine.net/projects/b9yhu0-end-to-end-book-design-review-and-publishing-book-illustrator-remote-job": {
+      "date": "2027-01-05",
+      "estimated": true
+    },
+    "https://www.twine.net/projects/b9xsc0-searching-comic-book-illustrator-for-cinematic-art-and-characters-comic-illustrator-remote-job": {
+      "date": "2026-12-27",
+      "estimated": true
+    },
+    "https://www.twine.net/projects/b9y9p0-urgent-cover-artwork-for-upcoming-singles-illustrator-remote-job": {
+      "date": "2027-01-01",
+      "estimated": true
+    },
+    "https://www.twine.net/projects/b9xmw0-searching-illustrator-for-english-language-poetry-book-book-illustrator-remote-job": {
+      "date": "2026-12-25",
+      "estimated": true
+    }
+  },
   "checked": "2026-12-23",
   "jobs": [
     {

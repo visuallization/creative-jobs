@@ -58,7 +58,7 @@ function card(job){
  const stamp='<div class="logo panelInk" aria-hidden="true">'+icon(job.group==='Comics'?'book':'pen')+'</div>'
  const meta='<div class="meta"><strong>'+esc(client)+'</strong><span class="origin">'+esc(source)+'</span><span>'+icon('pin')+'Remote worldwide</span><span>'+icon('cash')+esc(pay||(payment==='Open to offers'?payment:payment+' · rate not listed'))+'</span><span>'+icon('level')+esc(level)+'</span></div>'
  const timing='<div class="scope">'+icon('time')+esc(scope)+'</div>'
- article.innerHTML=stamp+'<div class="details"><div class="line"><button class="title">'+esc(title)+'</button>'+tag+'</div>'+meta+timing+'</div><button class="save" aria-label="Save '+esc(title)+'" aria-pressed="'+marks.has(url)+'">'+icon('mark')+'</button>'+icon('arrow')
+ article.innerHTML=stamp+'<div class="details"><div class="line"><button class="title">'+esc(title)+'</button>'+tag+'</div>'+meta+timing+deadlineInfo(url)+'</div><button class="save" aria-label="Save '+esc(title)+'" aria-pressed="'+marks.has(url)+'">'+icon('mark')+'</button>'+icon('arrow')
  article.onclick=e=>{
   const button=e.target.closest('.save')
   if(button){
@@ -67,14 +67,14 @@ function card(job){
    if(only)render(limit);else{header();button.setAttribute('aria-pressed',marks.has(url))}
    return
   }
-  show(tag+'<h2>'+esc(title)+'</h2>'+meta+timing+'<p>'+esc(details)+'</p>'+(terms?'<p class="level-note"><b>Before applying</b><br>'+esc(terms)+'</p>':'')+'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">View brief on '+esc(source)+' '+icon('arrow')+'</a>')
+  show(tag+'<h2>'+esc(title)+'</h2>'+meta+timing+deadlineInfo(url,true)+'<p>'+esc(details)+'</p>'+(terms?'<p class="level-note"><b>Before applying</b><br>'+esc(terms)+'</p>':'')+'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">View brief on '+esc(source)+' '+icon('arrow')+'</a>')
  }
  return article
 }
 function render(size=8){
  observer?.disconnect()
  header()
- const matches=jobs.filter(j=>(!category||j.group===category)&&(!only||marks.has(j.url))&&(!quoted||j.pay)&&menus.every(([key])=>!$(key).value||$(key).value===j[key]))
+ const matches=jobs.filter(j=>!deadlinePassed(j.url)&&(!category||j.group===category)&&(!only||marks.has(j.url))&&(!quoted||j.pay)&&menus.every(([key])=>!$(key).value||$(key).value===j[key]))
  const list=$('list'),more=$('more')
  list.innerHTML=''
  limit=0

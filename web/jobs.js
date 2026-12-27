@@ -72,6 +72,7 @@ jobs.map(row=>({row,a:assess(row,jobs)})).sort((x,y)=>quality?y.a.score-x.a.scor
 let [title,co,city,type,pay,field,,logo,bg,color,desc,url,weekly,level,levelNote]=row
 let good=a.high
 let [c,d,seniority]=selects
+if(deadlinePassed(url))return
 if(seniority.selectedIndex&&!level.split(" / ").includes(seniority.value))return
 if(only&&!marks.has(url)||quality&&!good||c.selectedIndex&&city!==c.value||d.selectedIndex&&!(field & (1<<(d.selectedIndex-1)))||hours&&!type.toLowerCase().includes(hours.toLowerCase()))return
 count++
@@ -83,10 +84,10 @@ if(fresh.includes(url))badge='<span class="badge" style="background:#baf3da" tit
 const schedule=type.toLowerCase().includes('part-time')?'<span class="weekly">'+(weekly||'Hours not listed')+'</span>':''
 let info='<div class=meta><strong>'+co+'</strong>'+[['pin',city],['level',level==='Not specified'?'Level not specified':level],['bag',type],['cash',pay]].map(([k,v])=>v?'<span>'+icon(k)+v+(k==='bag'?schedule:'')+'</span>':'').join('')+'</div>'
 if(a.included)info=info.replace('</strong>','</strong><span class="stars" title="Employee satisfaction on kununu">★ '+a.review.score.toFixed(1)+' / 5 · kununu</span>')
-card.innerHTML=mark+'<div class=details><div class=line><button class=title>'+title+'</button>'+badge+'</div>'+info+(good?'<div class="reason">'+a.reason+'</div>':'')+'</div><button class=save aria-label="Save '+title+'" aria-pressed="'+marks.has(url)+'">'+icon('mark')+'</button>'+icon('arrow')
+card.innerHTML=mark+'<div class=details><div class=line><button class=title>'+title+'</button>'+badge+'</div>'+info+deadlineInfo(url)+(good?'<div class="reason">'+a.reason+'</div>':'')+'</div><button class=save aria-label="Save '+title+'" aria-pressed="'+marks.has(url)+'">'+icon('mark')+'</button>'+icon('arrow')
 card.onclick=e=>{
 if(e.target.closest('.save')){marks.has(url)?marks.delete(url):marks.add(url);localStorage.formwork=JSON.stringify([...marks]);if(only)render(shown);else{e.target.closest('.save').setAttribute('aria-pressed',marks.has(url));saved.querySelector('.count').textContent=marks.size}return}
-show(mark+'<h2>'+title+'</h2>'+info+(levelNote?'<p class="level-note"><b>Experience</b> · '+levelNote+'</p>':'')+'<p>'+desc+'</p>'+badge+'<a target=_blank rel=noopener href="'+url+'">View listing & apply '+icon('arrow')+'</a>'+breakdown(a))
+show(mark+'<h2>'+title+'</h2>'+info+deadlineInfo(url,true)+(levelNote?'<p class="level-note"><b>Experience</b> · '+levelNote+'</p>':'')+'<p>'+desc+'</p>'+badge+'<a target=_blank rel=noopener href="'+url+'">View listing & apply '+icon('arrow')+'</a>'+breakdown(a))
 }
 list.append(card)
 })

@@ -20,11 +20,13 @@ function valid(r){
 }
 const identity=r=>r.slice(0,3).join('|').toLowerCase().replace(/[^a-z0-9äöüß]/g,'')
 
-export function verify({jobs,checked,fresh,revision}){
+export function verify({jobs,checked,fresh,revision,deadlines}){
+ checkDeadlines(jobs,deadlines)
  if(!Number.isInteger(revision)||!/^\d{4}-\d{2}-\d{2}$/.test(checked)||!Array.isArray(jobs)||!jobs.every(valid)||new Set(jobs.map(r=>r[11])).size!==jobs.length||new Set(jobs.map(identity)).size!==jobs.length||!fresh.every(url=>jobs.some(j=>j[11]===url)))throw Error('Check listing fields, dates, duplicates, ratings and fresh URLs')
 }
 
-export function verifyComics({jobs,checked,fresh,revision}){
+export function verifyComics({jobs,checked,fresh,revision,deadlines}){
+ checkDeadlines(jobs,deadlines)
  const fields=['title','client','format','payment','pay','level','scope','details','terms','source','url']
  if(!Number.isInteger(revision)||!/^\d{4}-\d{2}-\d{2}$/.test(checked)||!Array.isArray(jobs)||!Array.isArray(fresh))throw Error('Invalid comics snapshot')
  for(const job of jobs){
@@ -33,4 +35,12 @@ export function verifyComics({jobs,checked,fresh,revision}){
  }
  const urls=new Set(jobs.map(j=>j.url))
  if(urls.size!==jobs.length||fresh.some(url=>!urls.has(url)))throw Error('Check comic links')
+}
+
+function checkDeadlines(jobs,deadlines={}){
+ const urls=new Set(jobs.map(j=>j.url||j[11]))
+ if(!deadlines||typeof deadlines!=='object'||Array.isArray(deadlines))throw Error('Invalid deadlines')
+ for(const [url,{date,estimated}] of Object.entries(deadlines)){
+  if(!urls.has(url)||typeof estimated!=='boolean'||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date)throw Error('Invalid application deadline for '+url)
+ }
 }
