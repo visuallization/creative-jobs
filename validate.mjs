@@ -20,7 +20,14 @@ function valid(r){
 }
 const identity=r=>r.slice(0,3).join('|').toLowerCase().replace(/[^a-z0-9äöüß]/g,'')
 
-export function verify({jobs,checked,fresh,revision,deadlines}){
+export function verify({jobs,checked,fresh,revision,deadlines,listingDates}){
+ const validDay=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d&&d<=checked
+ if(!listingDates||Object.keys(listingDates).length!==jobs.length)throw Error('Missing or outdated listing dates')
+ for(const row of jobs){
+  const entry=listingDates[row[11]]
+  if(!validDay(entry?.firstSeen)||(entry.posted!==undefined&&!validDay(entry.posted))||
+     (entry.precision!==undefined&&(!entry.posted||!['day','week'].includes(entry.precision))))throw Error('Invalid listing date')
+ }
  checkDeadlines(jobs,deadlines)
  if(!Number.isInteger(revision)||!/^\d{4}-\d{2}-\d{2}$/.test(checked)||!Array.isArray(jobs)||!jobs.every(valid)||new Set(jobs.map(r=>r[11])).size!==jobs.length||new Set(jobs.map(identity)).size!==jobs.length||!fresh.every(url=>jobs.some(j=>j[11]===url)))throw Error('Check listing fields, dates, duplicates, ratings and fresh URLs')
 }

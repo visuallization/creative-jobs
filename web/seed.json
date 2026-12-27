@@ -997,7 +997,105 @@
     ]
   ],
   "checked": "2026-12-23",
-  "revision": 7,
+  "revision": 8,
+  "listingDates": {
+    "https://at.linkedin.com/jobs/view/motion-design-senior-art-director-m-w-x-at-media-apparat-phq-gmbh-4493648599": {
+      "firstSeen": "2026-12-23",
+      "posted": "2026-11-25",
+      "precision": "week"
+    },
+    "https://www.dotsandlines.io/en/jobs/senior-ux-ui-designer/": {
+      "firstSeen": "2026-12-23"
+    },
+    "https://www.intheheadroom.com/we-are-hiring/#senior-designer": {
+      "firstSeen": "2026-12-23"
+    },
+    "https://innerspace.jobs.personio.de/job/2863184?language=en": {
+      "firstSeen": "2026-12-23"
+    },
+    "https://jobs.derstandard.at/detail/3872e81f-2001-3f76-a444-3962fd1e18ea": {
+      "firstSeen": "2026-12-23"
+    },
+    "https://www.karriere.at/jobs/10040470": {
+      "firstSeen": "2026-12-23",
+      "posted": "2026-12-17",
+      "precision": "day"
+    },
+    "https://www.intheheadroom.com/we-are-hiring/#ui-ux-designer": {
+      "firstSeen": "2026-12-23"
+    },
+    "https://www.karriere.at/jobs/10041363": {
+      "firstSeen": "2026-12-23",
+      "posted": "2026-12-16",
+      "precision": "day"
+    },
+    "https://www.karriere.at/jobs/7894882": {
+      "firstSeen": "2026-12-23",
+      "posted": "2026-12-16",
+      "precision": "day"
+    },
+    "https://www.karriere.at/jobs/7927838": {
+      "firstSeen": "2026-12-23",
+      "posted": "2026-12-18",
+      "precision": "day"
+    },
+    "https://www.veritas.at/offene-stellen": {
+      "firstSeen": "2026-12-23",
+      "posted": "2026-12-14",
+      "precision": "day"
+    },
+    "https://www.karriere.at/jobs/10040110": {
+      "firstSeen": "2026-12-23",
+      "posted": "2026-12-21",
+      "precision": "day"
+    },
+    "https://www.dievima.at/de/jobs.html": {
+      "firstSeen": "2026-12-23"
+    },
+    "https://join.com/companies/gauder/17035966-graphic-designer-m-w-d": {
+      "firstSeen": "2026-12-23"
+    },
+    "https://devjobs.at/job/f8b2ec763762ef4dc9d7785e357fbec1": {
+      "firstSeen": "2026-12-23"
+    },
+    "https://roommeetsfreiland.com/jobs/": {
+      "firstSeen": "2026-12-23"
+    },
+    "https://devjobs.at/job/bf6c6cc50f290ae8f945351adb8cf548": {
+      "firstSeen": "2026-12-23"
+    },
+    "https://devjobs.at/job/535e17a1803544152fe7dce8ef9e5013": {
+      "firstSeen": "2026-12-23"
+    },
+    "https://devjobs.at/job/5849e826d381e6c25029e5e562f72538": {
+      "firstSeen": "2026-12-23"
+    },
+    "https://apply.workable.com/followloop/j/4EC762E3DA": {
+      "firstSeen": "2026-12-23"
+    },
+    "https://www.innsbruck-tourismus.at/jobs/offene-stellen/102-grafikerin.html": {
+      "firstSeen": "2026-12-23"
+    },
+    "https://medudoc.com/en/company/careers/illustrator/": {
+      "firstSeen": "2026-12-23"
+    },
+    "https://at.linkedin.com/jobs/view/grafik-motion-designer-in-m-w-d-at-comm-ag-4501664324": {
+      "firstSeen": "2026-12-23",
+      "posted": "2026-12-17",
+      "precision": "day"
+    },
+    "https://touchevideoagentur.com/jobs/": {
+      "firstSeen": "2026-12-23"
+    },
+    "https://www.karriere.at/jobs/10042477": {
+      "firstSeen": "2026-12-23",
+      "posted": "2026-12-19",
+      "precision": "day"
+    },
+    "https://bernsteiner.at/jobs/": {
+      "firstSeen": "2026-12-23"
+    }
+  },
   "fresh": [
     "https://at.linkedin.com/jobs/view/motion-design-senior-art-director-m-w-x-at-media-apparat-phq-gmbh-4493648599",
     "https://www.dotsandlines.io/en/jobs/senior-ux-ui-designer/",
