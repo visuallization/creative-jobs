@@ -1,6 +1,156 @@
 {
   "jobs": [
     [
+      "Product Designer",
+      "Ketryx",
+      "Vienna",
+      "Full-time",
+      "€90,000+ / year · all-in",
+      4,
+      {
+        "ratings": [
+          5,
+          4,
+          5,
+          5,
+          null
+        ],
+        "notes": [
+          "Own features from initial definition to delivery, including AI interactions and the design system.",
+          "The product design guide shows how traceability connects familiar engineering tools to controlled releases.",
+          "Safety-critical software for medical device teams combines technical and regulatory workflows.",
+          "Two home days, a transit pass and lunch on office days.",
+          ""
+        ],
+        "sample": "https://www.ketryx.com/blog/how-ketryx-works-product-design-philosophy-and-framework",
+        "annual": 90000,
+        "kununu": {
+          "score": 3.4,
+          "count": 7,
+          "url": "https://www.kununu.com/at/ketryx1/kommentare",
+          "checked": "2026-12-24"
+        }
+      },
+      "KX",
+      "#dadbff",
+      "black",
+      "Design workflows for regulated software teams. Vienna office on Mondays, Wednesdays and Fridays. Bonus and stock options on top of base salary. No visa sponsorship or transfers.",
+      "https://job-boards.greenhouse.io/ketryx/jobs/5497766008",
+      "",
+      "Senior",
+      "The description specifies senior scope and 5+ years designing complex B2B or SaaS products."
+    ],
+    [
+      "Senior Designer / Art Director",
+      "BTTR.AGENCY",
+      "Vienna",
+      "Part-time",
+      "€56,000+ / year (FTE)",
+      1,
+      {
+        "ratings": [
+          5,
+          4,
+          4,
+          3,
+          4
+        ],
+        "notes": [
+          "Lead campaigns from the initial concept to the last asset and guide freelance collaborators.",
+          "Future Health Lab uses an interactive gallery to draw visitors into the project.",
+          "Work spans campaigns and identities for travel, public employment and technology clients.",
+          "Hybrid schedule with remote work depending on project phase.",
+          "Dedicated training and workshop budget."
+        ],
+        "sample": "https://www.bttr.agency/future-health-lab/",
+        "annual": 56000,
+        "kununu": null
+      },
+      "BT",
+      "#ffd8b5",
+      "black",
+      "Own campaign concepts, branding and production at a small Vienna studio. Fluent German and English required. Email a portfolio, CV and website.",
+      "https://www.bttr.agency/jobs/",
+      "24–36 h/week",
+      "Senior",
+      "At least four years in an agency or studio."
+    ],
+    [
+      "Senior UI/UX Designer",
+      "AVILOO",
+      "Vienna",
+      "Full-time",
+      "€3,954+ / month",
+      4,
+      {
+        "ratings": [
+          5,
+          3,
+          4,
+          2,
+          null
+        ],
+        "notes": [
+          "Own product UX and build a shared design system from discovery through rollout.",
+          "The battery certificate combines diagnostic results, visual indicators and a QR link to details.",
+          "Translate complex EV test results for consumers and business customers on mobile and desktop.",
+          "Vienna or Wiener Neudorf office, with four days on site preferred.",
+          ""
+        ],
+        "sample": "https://connect.aviloo.com/api/v1/products/cf39c9d9-565d-478c-b531-a72f33a5fc01/report#page=1",
+        "annual": 55356,
+        "kununu": {
+          "score": 4.2,
+          "count": 20,
+          "url": "https://www.kununu.com/at/aviloo-battery-diagnostic1/kommentare",
+          "checked": "2026-12-24"
+        }
+      },
+      "AV",
+      "#c7eddd",
+      "black",
+      "Prototype EV diagnostic tools, test user journeys and improve onboarding with analytics. The 38.5-hour role requires excellent English, accessibility expertise and daily use of AI design tools.",
+      "https://aviloo-gmbh.jobs.personio.de/job/2901400?language=en",
+      "",
+      "Senior",
+      "Five or more years in product or UI/UX design."
+    ],
+    [
+      "UX/UI Designer",
+      "WRCO",
+      "Vienna",
+      "Full-time / Part-time",
+      "€34,500+ / year (FTE)",
+      4,
+      {
+        "ratings": [
+          4,
+          null,
+          4,
+          3,
+          1
+        ],
+        "notes": [
+          "Define journeys, test prototypes and guide implementation of reusable interface components.",
+          "",
+          "Digital services across media, transport and telecommunications for clients including ARD and Deutsche Bahn.",
+          "Hybrid work with a four or five day schedule.",
+          "Continuous development mentioned without a specific programme."
+        ],
+        "sample": "",
+        "annual": 34500,
+        "kununu": null
+      },
+      "WR",
+      "#e2e6ff",
+      "black",
+      "Work in Vienna or Salzburg on accessible digital products. Four or five days per week, exact hours unspecified. Fluent German and English and eligibility to work in Austria required.",
+      "https://www.wrco.co/career/ux-ui-designer-%28mid-level%29",
+      "",
+      "Mid-level",
+      "Minimum three years designing digital products in cross-functional teams."
+    ],
+    [
       "Senior Art Director – Motion Design",
       "Media Apparat",
       "Vienna",
@@ -68,7 +218,7 @@
           "score": 4.7,
           "count": 24,
           "url": "https://www.kununu.com/at/dotsandlines1/kommentare",
-          "checked": "2026-12-23"
+          "checked": "2026-12-24"
         }
       },
       "d&l",
@@ -558,7 +708,7 @@
           "score": 4.6,
           "count": 23,
           "url": "https://www.kununu.com/at/genetec-austria1/kommentare",
-          "checked": "2026-12-23"
+          "checked": "2026-12-24"
         }
       },
       "Ge",
@@ -875,7 +1025,7 @@
       "#e0d8ff",
       "black",
       "Create brand identities, animations, campaigns and architectural floor plan visuals. Junior and senior applications welcome. The team uses generative AI. Confirm the salary basis for your hours.",
-      "https://at.linkedin.com/jobs/view/grafik-motion-designer-in-m-w-d-at-comm-ag-4501664324",
+      "https://join.com/companies/comm/17046782-grafik-und-motion-designer-in-m-w-d",
       "",
       "Junior / Senior",
       "The employer welcomes junior and senior applicants."
@@ -996,8 +1146,8 @@
       "No seniority level or minimum years listed."
     ]
   ],
-  "checked": "2026-12-23",
-  "revision": 8,
+  "checked": "2026-12-24",
+  "revision": 9,
   "listingDates": {
     "https://at.linkedin.com/jobs/view/motion-design-senior-art-director-m-w-x-at-media-apparat-phq-gmbh-4493648599": {
       "firstSeen": "2026-12-23",
@@ -1079,11 +1229,6 @@
     "https://medudoc.com/en/company/careers/illustrator/": {
       "firstSeen": "2026-12-23"
     },
-    "https://at.linkedin.com/jobs/view/grafik-motion-designer-in-m-w-d-at-comm-ag-4501664324": {
-      "firstSeen": "2026-12-23",
-      "posted": "2026-12-17",
-      "precision": "day"
-    },
     "https://touchevideoagentur.com/jobs/": {
       "firstSeen": "2026-12-23"
     },
@@ -1094,27 +1239,31 @@
     },
     "https://bernsteiner.at/jobs/": {
       "firstSeen": "2026-12-23"
+    },
+    "https://job-boards.greenhouse.io/ketryx/jobs/5497766008": {
+      "firstSeen": "2026-12-24",
+      "posted": "2026-12-23",
+      "precision": "day"
+    },
+    "https://www.bttr.agency/jobs/": {
+      "firstSeen": "2026-12-24"
+    },
+    "https://aviloo-gmbh.jobs.personio.de/job/2901400?language=en": {
+      "firstSeen": "2026-12-24"
+    },
+    "https://www.wrco.co/career/ux-ui-designer-%28mid-level%29": {
+      "firstSeen": "2026-12-24"
+    },
+    "https://join.com/companies/comm/17046782-grafik-und-motion-designer-in-m-w-d": {
+      "firstSeen": "2026-12-23",
+      "posted": "2026-12-17",
+      "precision": "day"
     }
   },
   "fresh": [
-    "https://at.linkedin.com/jobs/view/motion-design-senior-art-director-m-w-x-at-media-apparat-phq-gmbh-4493648599",
-    "https://www.dotsandlines.io/en/jobs/senior-ux-ui-designer/",
-    "https://www.intheheadroom.com/we-are-hiring/#senior-designer",
-    "https://innerspace.jobs.personio.de/job/2863184?language=en",
-    "https://jobs.derstandard.at/detail/3872e81f-2001-3f76-a444-3962fd1e18ea",
-    "https://www.karriere.at/jobs/10040470",
-    "https://www.intheheadroom.com/we-are-hiring/#ui-ux-designer",
-    "https://www.karriere.at/jobs/10041363",
-    "https://www.karriere.at/jobs/7894882",
-    "https://www.karriere.at/jobs/7927838",
-    "https://www.veritas.at/offene-stellen",
-    "https://www.karriere.at/jobs/10040110",
-    "https://www.dievima.at/de/jobs.html",
-    "https://join.com/companies/gauder/17035966-graphic-designer-m-w-d",
-    "https://devjobs.at/job/f8b2ec763762ef4dc9d7785e357fbec1",
-    "https://roommeetsfreiland.com/jobs/",
-    "https://devjobs.at/job/bf6c6cc50f290ae8f945351adb8cf548",
-    "https://devjobs.at/job/535e17a1803544152fe7dce8ef9e5013",
-    "https://devjobs.at/job/5849e826d381e6c25029e5e562f72538"
+    "https://job-boards.greenhouse.io/ketryx/jobs/5497766008",
+    "https://www.bttr.agency/jobs/",
+    "https://aviloo-gmbh.jobs.personio.de/job/2901400?language=en",
+    "https://www.wrco.co/career/ux-ui-designer-%28mid-level%29"
   ]
 }
