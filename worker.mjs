@@ -61,12 +61,12 @@ async function emailAlert(env,board,category){
  try{
   const time=new Date().toLocaleString('en-GB',{timeZone:'Europe/Vienna',dateStyle:'medium',timeStyle:'short'})
   const result=await fetch('https://formsubmit.co/ajax/'+env.FEEDBACK_EMAIL,{
-   method:'POST',redirect:'error',signal:AbortSignal.timeout(10000),
+   method:'POST',redirect:'error',signal:AbortSignal.timeout(26000),
    headers:{'Content-Type':'application/json','Accept':'application/json','Referer':origin+'/'},
    body:JSON.stringify({_subject:board==='Setup'?'Job board email setup':'New feedback · '+board+' · '+category,
     _captcha:'false',board,category,time:time+' (Vienna)',message:board==='Setup'?'Email notifications for both job boards.':'New feedback is saved in the private inbox. Ask ChatGPT to review the latest feedback.'})
   })
   const data=await result.json().catch(()=>({}))
   return {code:result.status,accepted:result.ok&&String(data.success)==='true',activation:/activat|confirm/i.test(data.message||'')}
- }catch{return {code:0,accepted:false}}
+ }catch(error){return {code:0,accepted:false,reason:error.name}}
 }
