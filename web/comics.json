@@ -1,5 +1,5 @@
 {
-  "revision": 5,
+  "revision": 6,
   "deadlines": {
     "https://www.workwithindies.com/careers/blank-house-character-artist": {
       "date": "2027-01-08",
@@ -434,7 +434,11 @@
       "details": "Illustrate a New Mexico science fantasy adventure in black and white. The brief includes landscape scenes, expressive characters, notes and scientific diagrams.",
       "terms": "Paid trial before the full commission. The author requests commercial print and digital rights.",
       "source": "Upwork",
-      "url": "https://www.upwork.com/freelance-jobs/apply/Illustrator-Needed-for-Whimsical-Science-Fantasy-Adventure-Book_~022135039039143090691/"
+      "url": "https://www.upwork.com/freelance-jobs/apply/Illustrator-Needed-for-Whimsical-Science-Fantasy-Adventure-Book_~022135039039143090691/",
+      "payBasis": {
+        "unit": "artwork",
+        "count": 28
+      }
     },
     {
       "title": "Superhero comic strip artist",
@@ -476,7 +480,11 @@
       "terms": "Individual freelancers only. No AI tools. A signed contract is required.",
       "source": "Upwork",
       "url": "https://www.upwork.com/freelance-jobs/apply/Storyboard-Artist-Needed-for-Action-Comedy-Comic-Script_~022130936444360712780/",
-      "group": "Comics"
+      "group": "Comics",
+      "payBasis": {
+        "unit": "page",
+        "count": 15
+      }
     },
     {
       "group": "Illustration",
@@ -504,7 +512,11 @@
       "details": "Create original artwork for a book cover suitable for self-publishing. Send examples of completed, hand-drawn covers.",
       "terms": "No AI-generated artwork.",
       "source": "Upwork",
-      "url": "https://www.upwork.com/freelance-jobs/apply/Hand-Drawn-Book-Cover-Illustration_~022130092658236027479/"
+      "url": "https://www.upwork.com/freelance-jobs/apply/Hand-Drawn-Book-Cover-Illustration_~022130092658236027479/",
+      "payBasis": {
+        "unit": "artwork",
+        "count": 1
+      }
     },
     {
       "title": "American-style comic book artist",
@@ -546,7 +558,11 @@
       "details": "Illustrate a new product sleeve using an existing template. Match the current drawing style and product labels, then deliver press-ready artwork.",
       "terms": "Include a packaging portfolio, quote and turnaround time.",
       "source": "Upwork",
-      "url": "https://www.upwork.com/freelance-jobs/apply/Packaging-Designer-Illustrator-for-Ongoing-Product-Range_~022129795186231111808/"
+      "url": "https://www.upwork.com/freelance-jobs/apply/Packaging-Designer-Illustrator-for-Ongoing-Product-Range_~022129795186231111808/",
+      "payBasis": {
+        "unit": "artwork",
+        "count": 1
+      }
     },
     {
       "title": "Fantasy comic inker",

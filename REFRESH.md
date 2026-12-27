@@ -30,3 +30,6 @@ For every new and retained job, check the original posting for an application de
 
 Posting ages for Austrian jobs
 Maintain web/seed.json listingDates keyed by each active listing URL. Each entry must include firstSeen (Vienna YYYY-MM-DD when first added to this board). Preserve this across checks and URL changes for the same role. Check the original listing or a matching job board for its publication date. Add posted as YYYY-MM-DD when available. For a relative age, subtract the displayed days or weeks from the source observation date and include precision "day" or "week" respectively. Omit precision for exact dates. Never use a crawl, update or firstSeen date as the publication date. Remove stale URL keys. Application deadlines take priority in the UI.
+
+Worldwide Well paid filter
+Retain payBasis for unchanged projects. Write comparable rates as US$25 / hour, US$60–80 / page or US$150 / illustration, using the original currency and unit. For a USD fixed brief with a known number of pages or artworks write pay as US$2,500 budget and add payBasis {"unit":"page","count":15} or {"unit":"artwork","count":1} using the actual total quantity. Use the higher quantity for a bounded range. Omit payBasis if the scope, rate, or budget is unclear or only an indicative platform placeholder. Never convert currencies or count test fees as project rates.

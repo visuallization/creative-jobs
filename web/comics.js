@@ -5,9 +5,54 @@ const icons={pen:'M4 20l2-6L18 2l4 4L10 18zM15 5l4 4M6 14l4 4',pin:'M12 2a10 10 
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[k]+'"/></svg>'
 const esc=v=>v.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
 const menus=[['format','All formats','book'],['payment','All pay types','cash']]
-$('filters').innerHTML=menus.map(([key,title,glyph])=>'<label>'+icon(glyph)+'<select id="'+key+'" aria-label="'+title+'"><option value="">'+title+'</option>'+[...new Set(jobs.map(j=>j[key]))].sort().map(v=>'<option>'+esc(v)+'</option>').join('')+'</select>'+icon('down')+'</label>').join('')+'<div class="quality"><button id="quoted" role="switch" aria-checked="false"><span class="track"></span>Budget listed</button></div>'
+$('filters').innerHTML=menus.map(([key,title,glyph])=>'<label>'+icon(glyph)+'<select id="'+key+'" aria-label="'+title+'"><option value="">'+title+'</option>'+[...new Set(jobs.map(j=>j[key]))].sort().map(v=>'<option>'+esc(v)+'</option>').join('')+'</select>'+icon('down')+'</label>').join('')+'<div class="quality"><button id="quoted" role="switch" aria-checked="false"><span class="track"></span>Budget listed</button><button id="wellPaid" role="switch" aria-checked="false"><span class="track"></span>Well paid</button><button id="editRates" aria-label="Set minimum pay rates" title="Set minimum pay rates" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button></div>'
 document.querySelector('.row small').textContent='Checked '+new Date(checked+'T12:00Z').toLocaleDateString('en-GB',{timeZone:'Europe/Vienna',day:'numeric',month:'short',year:'numeric'})
 let only=false,quoted=false,observer,limit=8,category=''
+const defaults={hour:25,page:100,artwork:100}
+let minimum={...defaults},wellPaid=false
+try{
+ const prefs=JSON.parse(localStorage.getItem('illustrationMinimums'))
+ for(const unit in defaults)if(Number.isFinite(prefs?.[unit])&&prefs[unit]>0)minimum[unit]=prefs[unit]
+}catch{}
+function rateFor(job){
+ const m=/^US\$([\d,]+(?:\.\d+)?)(?:\s*[-–—]\s*(?:US\$|\$)?[\d,.]+)?\s*(.*)$/i.exec(job.pay)
+ if(!m)return
+ const amount=Number(m[1].replaceAll(',',''))
+ const basis=/^\/\s*(?:(\d+)\s+)?(hour|hr|page|portrait|illustration|artwork|cover)s?$/i.exec(m[2])
+ if(basis){
+  const count=Number(basis[1]||1)
+  const unit=/^(hour|hr)$/i.test(basis[2])?'hour':/^page$/i.test(basis[2])?'page':'artwork'
+  if(count>0)return {unit,value:amount/count,derived:count>1}
+ }
+ if(job.payBasis&&m[2]==='budget'){
+  const {unit,count}=job.payBasis
+  return {unit,value:amount/count,derived:true}
+ }
+}
+const rates=new Map(jobs.map(j=>[j,rateFor(j)]))
+function meetsMinimum(job){
+ const rate=rates.get(job)
+ return !!rate&&rate.value>=minimum[rate.unit]
+}
+function rateNote(job){
+ const rate=rates.get(job)
+ if(!wellPaid||!rate)return ''
+ return '<span class="rateNote">'+'US$'+rate.value.toLocaleString('en-US',{maximumFractionDigits:2})+' / '+rate.unit+(rate.derived?' estimated':' minimum')+'</span>'
+}
+function editRates(){
+ show('<h2>Well paid</h2><p>Set your minimum rates in US dollars. We use the low end of each range and divide fixed budgets by the number of pages or artworks when known. Jobs without a comparable rate stay hidden.</p><form id="rateForm">'+
+ Object.keys(defaults).map(unit=>'<label>Per '+unit+'<input id="min'+unit+'" type="number" inputmode="decimal" min="0.01" step="0.01" required value="'+minimum[unit]+'"></label>').join('')+
+ '<p>Page and artwork rates don’t account for time, revisions or usage rights. Your settings stay in this browser.</p><div><button id="defaultRates" type="button">Use defaults</button><button type="submit">Apply filter</button></div></form>')
+ $('defaultRates').onclick=()=>{for(const u in defaults)$('min'+u).value=defaults[u]}
+ $('rateForm').onsubmit=e=>{
+  e.preventDefault()
+  for(const u in defaults)minimum[u]=Number($('min'+u).value)
+  try{localStorage.setItem('illustrationMinimums',JSON.stringify(minimum))}catch{}
+  wellPaid=true
+  $('modal').close()
+  render()
+ }
+}
 const categories=[['allArt',''],['comicArt','Comics'],['otherArt','Illustration']]
 function updateFormats(){
  const formats=[...new Set(jobs.filter(j=>!category||category===j.group).map(j=>j.format))].sort()
@@ -28,11 +73,13 @@ function show(html){
 function reset(){
  menus.forEach(([key])=>$(key).value='')
  category='';updateFormats()
- quoted=only=false
+ wellPaid=quoted=only=false
  render()
 }
 $('home').onclick=reset
 $('filters').onchange=()=>render()
+$('wellPaid').onclick=()=>{wellPaid=!wellPaid;render()}
+$('editRates').onclick=editRates
 $('quoted').onclick=()=>{quoted=!quoted;render()}
 $('saved').onclick=()=>{only=!only;render()}
 const directories=[
@@ -49,6 +96,8 @@ $('sources').onclick=()=>{
 function header(){
  for(const [id,value] of categories)$(id).setAttribute('aria-pressed',category===value)
  $('saved').innerHTML=icon('mark')+(only?'All jobs':'Saved jobs')+' <span class="count">'+jobs.filter(j=>marks.has(j.url)).length+'</span>'
+ $('wellPaid').setAttribute('aria-checked',wellPaid)
+ $('wellPaid').title=Object.entries(minimum).map(([u,n])=>'US$'+n+' / '+u).join(' · ')
  $('quoted').setAttribute('aria-checked',quoted)
 }
 function card(job){
@@ -56,7 +105,7 @@ function card(job){
  const article=document.createElement('article')
  const tag='<span class="badge regular">'+esc(format)+'</span>'+(fresh.includes(url)?'<span class="badge">New</span>':'')
  const stamp='<div class="logo panelInk" aria-hidden="true">'+icon(job.group==='Comics'?'book':'pen')+'</div>'
- const meta='<div class="meta"><strong>'+esc(client)+'</strong><span class="origin">'+esc(source)+'</span><span>'+icon('pin')+'Remote worldwide</span><span>'+icon('cash')+esc(pay||(payment==='Open to offers'?payment:payment+' · rate not listed'))+'</span><span>'+icon('level')+esc(level)+'</span></div>'
+ const meta='<div class="meta"><strong>'+esc(client)+'</strong><span class="origin">'+esc(source)+'</span><span>'+icon('pin')+'Remote worldwide</span><span>'+icon('cash')+esc(pay||(payment==='Open to offers'?payment:payment+' · rate not listed'))+'</span>'+rateNote(job)+'<span>'+icon('level')+esc(level)+'</span></div>'
  const timing='<div class="scope">'+icon('time')+esc(scope)+'</div>'
  article.innerHTML=stamp+'<div class="details"><div class="line"><button class="title">'+esc(title)+'</button>'+tag+'</div>'+meta+timing+deadlineInfo(url)+'</div><button class="save" aria-label="Save '+esc(title)+'" aria-pressed="'+marks.has(url)+'">'+icon('mark')+'</button>'+icon('arrow')
  article.onclick=e=>{
@@ -74,7 +123,7 @@ function card(job){
 function render(size=8){
  observer?.disconnect()
  header()
- const matches=jobs.filter(j=>!deadlinePassed(j.url)&&(!category||j.group===category)&&(!only||marks.has(j.url))&&(!quoted||j.pay)&&menus.every(([key])=>!$(key).value||$(key).value===j[key]))
+ const matches=jobs.filter(j=>!deadlinePassed(j.url)&&(!category||j.group===category)&&(!only||marks.has(j.url))&&(!quoted||j.pay)&&(!wellPaid||meetsMinimum(j))&&menus.every(([key])=>!$(key).value||$(key).value===j[key]))
  const list=$('list'),more=$('more')
  list.innerHTML=''
  limit=0

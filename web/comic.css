@@ -51,3 +51,17 @@ body.ink{background:#fffaf0;color:#191715}
 .ink .directory a.example{color:#191715;background:#fff2bf;border-color:#dfa944;border-radius:4px}
 .ink .directory a.example:hover{background:#ffda54}
 .ink .directory a.example svg{color:inherit}
+
+.ink .quality{flex-wrap:wrap;justify-content:center;row-gap:4px}
+.ink #quoted{margin-right:12px}
+.ink #editRates{min-height:36px;justify-content:center;width:34px;border-radius:6px}
+.ink #editRates:hover,.ink #editRates:focus-visible{background:#ffdf71}
+.ink .meta .rateNote{background:#ffea97;color:#191715;font-weight:700;padding:3px 7px;border-radius:4px}
+#rateForm label{justify-content:space-between;margin:9px 0;border:2px solid;border-radius:5px}
+#rateForm input{font:inherit;text-align:right;width:45%;background:none;color:inherit;border:0}
+#rateForm>div{display:flex;justify-content:space-between;gap:8px}
+#rateForm button{padding:10px;font-weight:700}
+#rateForm button[type=submit]{background:#ffda54;border:2px solid;border-radius:5px;box-shadow:2px 2px #191715}
+@media(min-width:701px) and (max-width:1180px){.ink .filters{grid-template-columns:1fr 1fr auto}.ink .filters .quality{grid-column:auto}}
+@media(min-width:701px) and (max-width:860px){.ink .filters .quality{grid-column:1/-1;justify-self:center}}
+@media(max-width:420px){.ink #quoted{margin-right:2px}.ink .quality button{gap:4px}.ink #editRates{width:26px}}
