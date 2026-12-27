@@ -1,0 +1,75 @@
+const $=id=>document.getElementById(id)
+const {jobs,checked,fresh}=board
+const marks=new Set(JSON.parse(localStorage.getItem('savedComics')||'[]'))
+const icons={pin:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M2 12h20M12 2q-9 10 0 20q9-10 0-20',cash:'M2 5h20v14H2zM15 12a3 3 0 1 0-6 0a3 3 0 1 0 6 0M5 12h.2M19 12h-.2',level:'M4 20v-4h3v4zM11 20V10h3v10zM18 20V4h3v16z',mark:'M5 3h14v18l-7-5-7 5z',down:'M6 9l6 6 6-6',book:'M3 4h18v16H3zM3 12h18M10 4v8M15 12v8',arrow:'M5 19L19 5M6 5h13v13',time:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 6v6l4 2'}
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[k]+'"/></svg>'
+const esc=v=>v.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
+const menus=[['format','All formats','book'],['payment','All pay types','cash'],['level','All levels','level']]
+$('filters').innerHTML=menus.map(([key,title,glyph])=>'<label>'+icon(glyph)+'<select id="'+key+'" aria-label="'+title+'"><option value="">'+title+'</option>'+[...new Set(jobs.map(j=>j[key]))].sort().map(v=>'<option>'+esc(v)+'</option>').join('')+'</select>'+icon('down')+'</label>').join('')+'<div class="quality"><button id="quoted" role="switch" aria-checked="false"><span class="track"></span>Budget listed</button></div>'
+document.querySelector('.row small').textContent='Checked '+new Date(checked+'T12:00Z').toLocaleDateString('en-GB',{timeZone:'Europe/Vienna',day:'numeric',month:'short',year:'numeric'})
+let only=false,quoted=false,observer,limit=8
+function show(html){
+ $('content').innerHTML=html
+ $('modal').showModal()
+ $('modal').scrollTop=0
+}
+function reset(){
+ menus.forEach(([key])=>$(key).value='')
+ quoted=only=false
+ render()
+}
+$('home').onclick=reset
+$('filters').onchange=()=>render()
+$('quoted').onclick=()=>{quoted=!quoted;render()}
+$('saved').onclick=()=>{only=!only;render()}
+$('sources').onclick=()=>show('<h2>Worldwide comic work</h2><p>We look for paid comic illustration projects that explicitly invite remote applications worldwide. We check client briefs and studio hiring pages, and exclude region-limited jobs, unpaid collaborations and portfolio directories.</p><h3>Current sources</h3>'+[...new Set(jobs.map(j=>j.source))].map(s=>'<p>'+esc(s)+' · '+jobs.filter(j=>j.source===s).length+' listings</p>').join('')+'<p>Each project links to its original brief. A platform account may be required. Confirm availability, deadlines, payment and usage rights with the client before starting.</p>')
+function header(){
+ $('saved').innerHTML=icon('mark')+(only?'All jobs':'Saved jobs')+' <span class="count">'+jobs.filter(j=>marks.has(j.url)).length+'</span>'
+ $('quoted').setAttribute('aria-checked',quoted)
+}
+function card(job){
+ const {title,source,client,format,payment,pay,level,scope,details,terms,url}=job
+ const article=document.createElement('article')
+ const tag='<span class="badge regular">'+esc(format)+'</span>'+(fresh.includes(url)?'<span class="badge">New</span>':'')
+ const stamp='<div class="logo panelInk" aria-hidden="true">'+icon('book')+'</div>'
+ const meta='<div class="meta"><strong>'+esc(client)+'</strong><span>'+icon('pin')+'Remote worldwide</span><span>'+icon('cash')+esc(pay||payment+' · rate not listed')+'</span><span>'+icon('level')+esc(level)+'</span></div>'
+ const timing='<div class="scope">'+icon('time')+esc(scope)+'</div>'
+ article.innerHTML=stamp+'<div class="details"><div class="line"><button class="title">'+esc(title)+'</button>'+tag+'</div>'+meta+timing+'</div><button class="save" aria-label="Save '+esc(title)+'" aria-pressed="'+marks.has(url)+'">'+icon('mark')+'</button>'+icon('arrow')
+ article.onclick=e=>{
+  const button=e.target.closest('.save')
+  if(button){
+   if(marks.has(url))marks.delete(url);else marks.add(url)
+   localStorage.setItem('savedComics',JSON.stringify([...marks]))
+   if(only)render(limit);else{header();button.setAttribute('aria-pressed',marks.has(url))}
+   return
+  }
+  show(tag+'<h2>'+esc(title)+'</h2>'+meta+timing+'<p>'+esc(details)+'</p>'+(terms?'<p class="level-note"><b>Before applying</b><br>'+esc(terms)+'</p>':'')+'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">View brief on '+esc(source)+' '+icon('arrow')+'</a>')
+ }
+ return article
+}
+function render(size=8){
+ observer?.disconnect()
+ header()
+ const matches=jobs.filter(j=>(!only||marks.has(j.url))&&(!quoted||j.pay)&&menus.every(([key])=>!$(key).value||$(key).value===j[key]))
+ const list=$('list'),more=$('more')
+ list.innerHTML=''
+ limit=0
+ $('total').textContent=matches.length+(only?' saved project':' project')+(matches.length===1?'':'s')
+ function append(n){
+  const end=Math.min(limit+n,matches.length)
+  while(limit<end)list.append(card(matches[limit++]))
+  more.hidden=limit===matches.length
+  if(more.hidden)observer?.disconnect()
+  else more.textContent='Show more · '+(matches.length-limit)+' remaining'
+ }
+ more.onclick=()=>append(8)
+ append(size)
+ if(!matches.length){
+  list.innerHTML='<div class="empty">'+(only&&!jobs.some(j=>marks.has(j.url))?'Bookmark a comic project to save it here.':'No projects match these filters.')+'<button class="pill">Show all projects</button></div>'
+  list.querySelector('button').onclick=reset
+ }else if(!more.hidden&&'IntersectionObserver' in window){
+  const watch=new IntersectionObserver(entries=>{if(observer===watch&&entries.some(e=>e.isIntersecting))append(8)},{rootMargin:'250px 0px'})
+  observer=watch;watch.observe(more)
+ }
+}
+render()

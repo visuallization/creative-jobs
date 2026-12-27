@@ -3,10 +3,13 @@ export default {async fetch(req,env){
  const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}
  if(path==="feedback")return submitFeedback(req,env,headers)
  if(!['GET','HEAD'].includes(req.method))return new Response('Read only',{status:405,headers})
+ if(path==='comics'||path==='comics/')return new Response(files['comics.html'],{headers:{...headers,'Content-Type':'text/html; charset=utf-8'}})
+ if(path==='comics/feed')return new Response(files['comics.json'],{headers:{...headers,'Content-Type':'application/json; charset=utf-8'}})
+ if(path==='comic-board.js')return new Response('const board='+files['comics.json']+';', {headers:{...headers,'Content-Type':'application/javascript; charset=utf-8'}})
  if(path==='refresh')return new Response(files['REFRESH.md'],{headers})
  if(path==='feed')return new Response(files['seed.json'],{headers:{...headers,'Content-Type':'application/json'}})
  if(path==='board.js')return new Response('const board='+files['seed.json']+';', {headers:{...headers,'Content-Type':'application/javascript; charset=utf-8'}})
- const mime={'feedback.js':'application/javascript','index.html':'text/html','jobs.js':'application/javascript','pencil.svg':'image/svg+xml'}
+ const mime={'rocket.svg':'image/svg+xml','comic.css':'text/css','comics.js':'application/javascript','feedback.js':'application/javascript','index.html':'text/html','jobs.js':'application/javascript','pencil.svg':'image/svg+xml'}
  if(!Object.hasOwn(mime,path))return new Response('Not found',{status:404})
  return new Response(files[path],{headers:{...headers,'Content-Type':mime[path]+'; charset=utf-8'}})
 }}
