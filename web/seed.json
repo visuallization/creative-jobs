@@ -1,6 +1,121 @@
 {
   "jobs": [
     [
+      "Junior Art Director",
+      "TILDA",
+      "Vienna",
+      "Full-time / Part-time",
+      "€35,000–42,000 / year (FTE, all-in incl. bonus)",
+      1,
+      {
+        "ratings": [
+          4,
+          3,
+          4,
+          3,
+          null
+        ],
+        "notes": [
+          "Take campaign concepts from sketches through execution with copywriters and strategists.",
+          "Production partner laetters shows how the Hamburg Christmas campaign used trains, buses and stations as advertising spaces.",
+          "Develop visual ideas for clients in Austria and Germany and for the agency’s own brands.",
+          "Schedules start at 30 hours a week. The full-time package includes a bonus and an all-in agreement.",
+          ""
+        ],
+        "sample": "https://de.linkedin.com/posts/laetters_ohh-ho-ho-gemeinsam-mit-tilda-creative-activity-7407005471070638080-fl8P",
+        "annual": null,
+        "kununu": null
+      },
+      "TI",
+      "#ffd4b6",
+      "black",
+      "Develop campaign concepts, typography and brand visuals. Bring a portfolio, a relevant degree or apprenticeship and initial experience such as an internship. Business fluency in German and English required. The advertised range includes a bonus.",
+      "https://at.linkedin.com/jobs/view/junior-art-director-d-f-m-at-tilda%C2%AE-creative-company-4504272048",
+      "From 30 h/week",
+      "Junior",
+      "Internship experience counts."
+    ],
+    [
+      "Art Director",
+      "kraftwerk",
+      "Vienna",
+      "Full-time",
+      "€55,000+ / year",
+      1,
+      {
+        "ratings": [
+          5,
+          4,
+          4,
+          3,
+          4
+        ],
+        "notes": [
+          "Lead campaigns and develop the central visual idea across formats.",
+          "The METRO case connects print and digital campaigns with a 55th anniversary song and an in-house video production.",
+          "Direct international brand campaigns across traditional, digital and social media.",
+          "Flexible hours and home working are available.",
+          "The agency offers training through its kraftwerk Academy and asks directors to share knowledge with colleagues."
+        ],
+        "sample": "https://www.kraftwerk.co.at/work/full-service-betreuung",
+        "annual": 55000,
+        "kununu": {
+          "score": 3.7,
+          "count": 34,
+          "url": "https://www.kununu.com/at/kraftwerk-agentur-fuer-neue-kommunikation/kommentare",
+          "checked": "2026-12-27"
+        }
+      },
+      "KW",
+      "#e5ff74",
+      "black",
+      "Lead the visual direction of brand campaigns from concept to rollout. Show a portfolio spanning traditional advertising, digital channels and social media. Fluent German and English required.",
+      "https://at.linkedin.com/jobs/view/art-director-directrice-m-w-x-at-kraftwerk-agency-4504652776",
+      "",
+      "Mid-level",
+      "The agency asks for 3–5 years as an art director or in a comparable creative role."
+    ],
+    [
+      "Senior AI Experience Designer",
+      "adesso Austria",
+      "Vienna",
+      "Full-time",
+      "€4,500+ / month",
+      4,
+      {
+        "ratings": [
+          4,
+          5,
+          5,
+          5,
+          4
+        ],
+        "notes": [
+          "Design user journeys and interactive prototypes, then present them to clients in workshops.",
+          "A retail workshop led to a tested fan shop concept combining augmented product information on iOS with a jersey configurator on the shop display.",
+          "Design controls, transparency cues and error recovery for assistants that take actions on behalf of users.",
+          "Flexible hours, home working, time off in lieu, a transit pass and meal support.",
+          "Structured onboarding with a buddy, specialist training and personal development courses."
+        ],
+        "sample": "https://www.adesso.at/de_at/branchen/handel-dienstleistung/sonderthemen/erlebnissteigerung-auf-der-verkaufsflaeche.jsp",
+        "annual": 63000,
+        "kununu": {
+          "score": 4.5,
+          "count": 86,
+          "url": "https://www.kununu.com/at/adesso-austria/kommentare",
+          "checked": "2026-12-27"
+        }
+      },
+      "AD",
+      "#a7dcff",
+      "black",
+      "Design and prototype interfaces for AI assistants. Work with engineers on conversational flows, accessible controls and how users can understand automated decisions. Requires CPUX-F certification, a portfolio and C1 German and English. Vienna or Graz.",
+      "https://www.adesso.at/de_at/jobs-karriere/unsere-stellenangebote/senior-ux-ui-designer.jsp",
+      "",
+      "Senior",
+      "At least five years in UX/UI, including hands-on design for AI products."
+    ],
+    [
       "Art Director",
       "W1 Omnichannel Marketing",
       "Vienna",
@@ -28,7 +143,7 @@
           "score": 4.6,
           "count": 8,
           "url": "https://www.kununu.com/at/w1-omnichannel-marketing1/kommentare",
-          "checked": "2026-12-26"
+          "checked": "2026-12-27"
         }
       },
       "W1",
@@ -68,7 +183,7 @@
           "score": 4,
           "count": 48,
           "url": "https://www.kununu.com/at/eversport1/kommentare",
-          "checked": "2026-12-26"
+          "checked": "2026-12-27"
         }
       },
       "EV",
@@ -108,7 +223,7 @@
           "score": 2.8,
           "count": 25,
           "url": "https://www.kununu.com/at/kissa-tea2/kommentare",
-          "checked": "2026-12-26"
+          "checked": "2026-12-27"
         }
       },
       "KT",
@@ -148,7 +263,7 @@
           "score": 4,
           "count": 1239,
           "url": "https://www.kununu.com/at/magentatelekom/kommentare",
-          "checked": "2026-12-26"
+          "checked": "2026-12-27"
         }
       },
       "MT",
@@ -188,7 +303,7 @@
           "score": 3.4,
           "count": 7,
           "url": "https://www.kununu.com/at/ketryx1/kommentare",
-          "checked": "2026-12-26"
+          "checked": "2026-12-27"
         }
       },
       "KX",
@@ -263,7 +378,7 @@
           "score": 4.2,
           "count": 20,
           "url": "https://www.kununu.com/at/aviloo-battery-diagnostic1/kommentare",
-          "checked": "2026-12-24"
+          "checked": "2026-12-27"
         }
       },
       "AV",
@@ -338,7 +453,7 @@
           "score": 4,
           "count": 11,
           "url": "https://www.kununu.com/at/mediaapparat/kommentare",
-          "checked": "2026-12-23"
+          "checked": "2026-12-27"
         }
       },
       "MA",
@@ -378,7 +493,7 @@
           "score": 4.7,
           "count": 24,
           "url": "https://www.kununu.com/at/dotsandlines1/kommentare",
-          "checked": "2026-12-26"
+          "checked": "2026-12-27"
         }
       },
       "d&l",
@@ -453,7 +568,7 @@
           "score": 3.5,
           "count": 168,
           "url": "https://www.kununu.com/at/derstandardat/kommentare",
-          "checked": "2026-12-23"
+          "checked": "2026-12-27"
         }
       },
       "DS",
@@ -493,7 +608,7 @@
           "score": 4.6,
           "count": 44,
           "url": "https://www.kununu.com/at/evolit/kommentare",
-          "checked": "2026-12-23"
+          "checked": "2026-12-27"
         }
       },
       "EV",
@@ -603,7 +718,7 @@
           "score": 3.3,
           "count": 4,
           "url": "https://www.kununu.com/at/raiffeisen-digital/kommentare",
-          "checked": "2026-12-26"
+          "checked": "2026-12-27"
         }
       },
       "RD",
@@ -643,7 +758,7 @@
           "score": 4.1,
           "count": 751,
           "url": "https://www.kununu.com/at/boschoesterreich/kommentare",
-          "checked": "2026-12-23"
+          "checked": "2026-12-27"
         }
       },
       "B",
@@ -683,7 +798,7 @@
           "score": 4,
           "count": 22,
           "url": "https://www.kununu.com/at/veritas-verlags-und-handelsgesmbh-og1/kommentare",
-          "checked": "2026-12-23"
+          "checked": "2026-12-27"
         }
       },
       "V",
@@ -828,7 +943,7 @@
           "score": 4.6,
           "count": 23,
           "url": "https://www.kununu.com/at/genetec-austria1/kommentare",
-          "checked": "2026-12-24"
+          "checked": "2026-12-27"
         }
       },
       "Ge",
@@ -903,7 +1018,7 @@
           "score": 3.9,
           "count": 48,
           "url": "https://www.kununu.com/at/world4you-internet-services1/kommentare",
-          "checked": "2026-12-23"
+          "checked": "2026-12-27"
         }
       },
       "w4",
@@ -943,7 +1058,7 @@
           "score": 4.1,
           "count": 35,
           "url": "https://www.kununu.com/at/speech-processing-solutions1/kommentare",
-          "checked": "2026-12-23"
+          "checked": "2026-12-27"
         }
       },
       "SPS",
@@ -983,7 +1098,7 @@
           "score": 4,
           "count": 228,
           "url": "https://www.kununu.com/at/oesterreichische-lotterien/kommentare",
-          "checked": "2026-12-23"
+          "checked": "2026-12-27"
         }
       },
       "ÖL",
@@ -1023,7 +1138,7 @@
           "score": 4,
           "count": 103,
           "url": "https://www.kununu.com/at/loop-new-media/kommentare",
-          "checked": "2026-12-23"
+          "checked": "2026-12-27"
         }
       },
       "LOOP",
@@ -1063,7 +1178,7 @@
           "score": 4.1,
           "count": 12,
           "url": "https://www.kununu.com/at/tourismusverband-innsbruck-seine-feriendoerfer1/kommentare",
-          "checked": "2026-12-26"
+          "checked": "2026-12-27"
         }
       },
       "INNS’",
@@ -1115,7 +1230,7 @@
       "COMM AG",
       "Innsbruck",
       "Full-time / Part-time",
-      "€33,500–42,000 / year",
+      "€33,500–42,000 / year (FTE)",
       1,
       {
         "ratings": [
@@ -1138,7 +1253,7 @@
           "score": 4,
           "count": 3,
           "url": "https://www.kununu.com/at/comm-communication-agency/kommentare",
-          "checked": "2026-12-26"
+          "checked": "2026-12-27"
         }
       },
       "C.",
@@ -1213,7 +1328,7 @@
           "score": 3,
           "count": 60,
           "url": "https://www.kununu.com/at/mam-babyartikel-oesterreich/kommentare",
-          "checked": "2026-12-23"
+          "checked": "2026-12-27"
         }
       },
       "MAM",
@@ -1253,7 +1368,7 @@
           "score": 2.2,
           "count": 5,
           "url": "https://www.kununu.com/at/bernsteiner-media-group/kommentare",
-          "checked": "2026-12-23"
+          "checked": "2026-12-27"
         }
       },
       "B",
@@ -1266,8 +1381,8 @@
       "No seniority level or minimum years listed."
     ]
   ],
-  "checked": "2026-12-26",
-  "revision": 10,
+  "checked": "2026-12-27",
+  "revision": 11,
   "listingDates": {
     "https://at.linkedin.com/jobs/view/motion-design-senior-art-director-m-w-x-at-media-apparat-phq-gmbh-4493648599": {
       "firstSeen": "2026-12-23",
@@ -1393,13 +1508,25 @@
       "firstSeen": "2026-12-26",
       "posted": "2026-12-25",
       "precision": "day"
+    },
+    "https://at.linkedin.com/jobs/view/junior-art-director-d-f-m-at-tilda%C2%AE-creative-company-4504272048": {
+      "firstSeen": "2026-12-27",
+      "posted": "2026-12-26",
+      "precision": "day"
+    },
+    "https://at.linkedin.com/jobs/view/art-director-directrice-m-w-x-at-kraftwerk-agency-4504652776": {
+      "firstSeen": "2026-12-27",
+      "posted": "2026-12-24",
+      "precision": "day"
+    },
+    "https://www.adesso.at/de_at/jobs-karriere/unsere-stellenangebote/senior-ux-ui-designer.jsp": {
+      "firstSeen": "2026-12-27"
     }
   },
   "fresh": [
-    "https://www.karriere.at/jobs/10043214",
-    "https://devjobs.at/job/f5cc1a113d37fc34f64f9420c0a6ba92",
-    "https://aiya-europe.jobs.personio.de/job/2893180?language=de",
-    "https://www.karriere.at/jobs/7927133"
+    "https://at.linkedin.com/jobs/view/junior-art-director-d-f-m-at-tilda%C2%AE-creative-company-4504272048",
+    "https://at.linkedin.com/jobs/view/art-director-directrice-m-w-x-at-kraftwerk-agency-4504652776",
+    "https://www.adesso.at/de_at/jobs-karriere/unsere-stellenangebote/senior-ux-ui-designer.jsp"
   ],
   "deadlines": {}
 }
