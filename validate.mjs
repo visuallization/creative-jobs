@@ -1,5 +1,7 @@
 function validQuality(q,pay){
  if(!q||!Array.isArray(q.ratings)||!Array.isArray(q.notes)||q.ratings.length!==5||q.notes.length!==5)return false
+ const k=q.kununu
+ if(k!==null&&(!k||typeof k.score!=='number'||!(k.score>=1&&k.score<=5)||!Number.isInteger(k.count)||k.count<1||!/^https:\/\/www\.kununu\.com\/at\/[a-zA-Z0-9_-]+\/kommentare$/.test(k.url)||!/^\d{4}-\d{2}-\d{2}$/.test(k.checked)))return false
  if(q.annual!==null&&!(pay&&Number.isInteger(q.annual)&&q.annual>0&&q.annual<10000000))return false
  if(typeof q.sample!=='string'||(q.sample&&(!URL.canParse(q.sample)||!q.sample.startsWith('https://')||/["'<>\s]/.test(q.sample))))return false
  if(q.ratings[1]!==null&&!q.sample)return false

@@ -10,14 +10,17 @@ function assess(row,rows){
  const median=peers.length>=3?(peers[mid]+peers[Math.floor((peers.length-1)/2)])/2:null
  const ratio=annual&&median?annual/median:null
  const pay=ratio===null?null:ratio>=1.15?5:ratio>=1.05?4:ratio>=.95?3:ratio>=.85?2:1
- const payNote=pay===null?'No comparable full-time salary or too few peers.':money(annual)+' annual starting figure vs '+money(median)+' median across '+peers.length+' '+(ux?'UX':'graphic design and illustration')+' openings on Formwork.'
+ const payNote=pay===null?'No comparable full-time salary or too few peers.':money(annual)+' annual starting figure vs '+money(median)+' median across '+peers.length+' '+(ux?'UX':'graphic design and illustration')+' openings on this board.'
  const levels=[...ratings],evidence=[...notes]
  levels.splice(2,0,pay);evidence.splice(2,0,payNote)
  const parts=levels.map((n,i)=>({points:n===null?null:n*weights[i]/5,note:evidence[i],weight:weights[i],label:labels[i]}))
- const score=parts.reduce((sum,p)=>sum+(p.points||0),0)
+ const base=parts.reduce((sum,p)=>sum+(p.points||0),0)
  const unknown=parts.filter(p=>p.points===null).reduce((sum,p)=>sum+p.weight,0)
  const top=parts.filter(p=>p.points!==null&&p.label!==labels[2]).sort((a,b)=>b.points/b.weight-a.points/a.weight||b.weight-a.weight)[0]
- return {parts,score,unknown,sample,high:score>=75,reason:top?.note||''}
+ const review=q.kununu
+ const included=review?.count>=5
+ const score=included?Math.round(base*0.85+review.score*3):base
+ return {parts,base,review,included,score,unknown,sample,high:score>=75,reason:top?.note||''}
 }
 const [home,filters,saved,total,list,modal,content]=["home","filters","saved","total","list","modal","content"].map(id=>document.getElementById(id))
 const {jobs,checked,fresh}=board
@@ -32,39 +35,84 @@ filters.innerHTML=[['pin','All cities','Vienna','Innsbruck'],['pen','All discipl
 const hq=document.getElementById("hq"),why=document.getElementById("why")
 const selects=[...document.querySelectorAll('select')]
 function show(html){content.innerHTML=html;modal.showModal();modal.scrollTop=0}
-const criteria='<p>High quality starts at <b>75 out of 100</b>. Each factor gets 0–5, scaled to its weight. Unverified factors earn no points. A low total can reflect limited evidence.</p>'
+const criteria='<p>High quality starts at <b>75 out of 100</b>. Six design factors form the base score. Unverified design factors earn no points. With at least five employee reviews, the base counts for 85% and employee satisfaction for 15%. We round the result to the nearest point. Otherwise the base counts for 100%.</p>'
 const method='<details><summary>How the scores work</summary>'+criteria+'<p>Editorial ratings range from limited scope (1) to strong evidence (5). We look for creative decisions you own, relevant design work with a clear rationale, varied briefs, flexible conditions and concrete learning support. A company’s past work illustrates its design practice. Your assignment may differ.</p><p>Pay compares advertised gross starting figures within UX or graphic design and illustration. We use full-time equivalents, the lower end of ranges and an estimated 14 payments for monthly salaries. Internships and unclear part-time rates are excluded. This small sample mixes experience levels.</p><p>Below 85% of the median earns 4 points. At 85%, 95%, 105% and 115%, the score rises to 8, 12, 16 and 20. At least three figures are required.</p></details>'
-why.onclick=()=>show('<h2>High quality · 75+</h2>'+criteria+labels.map((label,i)=>'<div class="factor"><b>'+label+'</b><strong>'+weights[i]+'%</strong></div>').join('')+method)
+why.onclick=()=>show('<h2>High quality · 75+</h2>'+criteria+'<div class="factor"><b>Employee satisfaction</b><strong>15%</strong><span>We use the employee score on kununu. Reviews can span different teams and locations. A company average may differ from your experience.</span></div><h2>Design factors</h2>'+labels.map((label,i)=>'<div class="factor"><b>'+label+'</b><strong>'+weights[i]+'%</strong></div>').join('')+method)
+function employee(a){
+ const k=a.review
+ const formula=a.included?'85% of '+a.base+' + 15% of '+Math.round(k.score*20)+' = '+a.score+'/100 after rounding.':'The design score carries full weight.'
+ const note=!k?'No verified employer match.':(a.included?'':'Fewer than five reviews. ')+k.count+' employee reviews · Checked '+new Date(k.checked+'T12:00Z').toLocaleDateString('en-GB',{timeZone:'Europe/Vienna',day:'numeric',month:'short',year:'numeric'})+'. <a class="example" href="'+k.url+'" target="_blank" rel="noopener noreferrer">Read on kununu</a>'
+ return '<section class="employee"><div class="factor"><b>Employee satisfaction</b><strong>'+(k?k.score.toFixed(1)+' / 5':'Unrated')+'</strong><span>'+note+'</span><span>'+formula+'</span></div></section>'
+}
 function breakdown(a){
- return '<section class="analysis"><h2>Design score · '+a.score+'/100</h2><p>'+(a.unknown?a.unknown+' points unverified. Missing details can lower the score.':'All six factors have supporting evidence.')+'</p>'+a.parts.map((p,i)=>'<div class="factor"><b>'+p.label+'</b><strong>'+(p.points===null?'Unknown':p.points+' / '+p.weight)+'</strong><meter min="0" max="'+p.weight+'" value="'+(p.points||0)+'"></meter><span>'+(p.note||'No verified details for this factor.')+(i===1&&a.sample?' <a class="example" target="_blank" rel="noopener noreferrer" href="'+a.sample+'">View work</a>':'')+'</span></div>').join('')+method+'</section>'
+ return '<section class="analysis"><h2>Overall score · '+a.score+'/100</h2>'+employee(a)+'<h2>Design score · '+a.base+'/100</h2><p>'+(a.unknown?a.unknown+' points unverified. Missing details can lower the score.':'All six factors have supporting evidence.')+'</p>'+a.parts.map((p,i)=>'<div class="factor"><b>'+p.label+'</b><strong>'+(p.points===null?'Unknown':p.points+' / '+p.weight)+'</strong><meter min="0" max="'+p.weight+'" value="'+(p.points||0)+'"></meter><span>'+(p.note||'No verified details for this factor.')+(i===1&&a.sample?' <a class="example" target="_blank" rel="noopener noreferrer" href="'+a.sample+'">View work</a>':'')+'</span></div>').join('')+method+'</section>'
 }
 function reset(){selects.forEach(s=>s.selectedIndex=0);only=quality=false;render()}
-home.onclick=reset;filters.onchange=render;hq.onclick=()=>{quality=!quality;render()};saved.onclick=()=>{only=!only;render()}
-function render(){
+home.onclick=reset;filters.onchange=()=>render();hq.onclick=()=>{quality=!quality;render()};saved.onclick=()=>{only=!only;render()}
+const more=document.getElementById('more')
+const batch=8
+let appendNext,observer
+more.onclick=()=>appendNext?.()
+function render(keep=0){
+observer?.disconnect()
+more.hidden=true
+appendNext=null
 displayDate()
 saved.innerHTML=icon('mark')+(only?'All jobs':'Saved jobs')+' <span class=count>'+marks.size+'</span>'
 hq.setAttribute('aria-checked',quality)
 list.innerHTML=''
-let count=0
+let count=0, shown=0
+const pending=[]
 jobs.map(row=>({row,a:assess(row,jobs)})).sort((x,y)=>quality?y.a.score-x.a.score:0).forEach(({row,a})=>{
 let [title,co,city,type,pay,field,,logo,bg,color,desc,url]=row
 let good=a.high
 let [c,d,t]=selects
 if(only&&!marks.has(url)||quality&&!good||c.selectedIndex&&city!==c.value||d.selectedIndex&&!(field & (1<<(d.selectedIndex-1)))||t.selectedIndex&&!type.includes(t.value))return
 count++
+pending.push(()=>{
 let card=document.createElement('article')
 let mark='<div class=logo style="background:'+bg+';color:'+color+'">'+logo+'</div>'
 let badge='<span class="badge '+(good?'':'regular')+'">'+(good?icon('star')+'High quality · ':'')+a.score+'/100</span>'
 if(fresh.includes(url))badge='<span class="badge" style="background:#baf3da" title="Added in the latest check">New</span>'+badge
 let info='<div class=meta><strong>'+co+'</strong>'+[['pin',city],['bag',type],['cash',pay]].map(([k,v])=>v?'<span>'+icon(k)+v+'</span>':'').join('')+'</div>'
+if(a.included)info=info.replace('</strong>','</strong><span class="stars" title="Employee satisfaction on kununu">★ '+a.review.score.toFixed(1)+' / 5 · kununu</span>')
 card.innerHTML=mark+'<div class=details><div class=line><button class=title>'+title+'</button>'+badge+'</div>'+info+(good?'<div class="reason">'+a.reason+'</div>':'')+'</div><button class=save aria-label="Save '+title+'" aria-pressed="'+marks.has(url)+'">'+icon('mark')+'</button>'+icon('arrow')
 card.onclick=e=>{
-if(e.target.closest('.save')){marks.has(url)?marks.delete(url):marks.add(url);localStorage.formwork=JSON.stringify([...marks]);render();return}
+if(e.target.closest('.save')){marks.has(url)?marks.delete(url):marks.add(url);localStorage.formwork=JSON.stringify([...marks]);if(only)render(shown);else{e.target.closest('.save').setAttribute('aria-pressed',marks.has(url));saved.querySelector('.count').textContent=marks.size}return}
 show(mark+'<h2>'+title+'</h2>'+info+'<p>'+desc+'</p>'+badge+'<a target=_blank rel=noopener href="'+url+'">View listing & apply '+icon('arrow')+'</a>'+breakdown(a))
 }
 list.append(card)
 })
+})
+appendNext=(limit=batch)=>{
+ const end=Math.min(shown+limit,count)
+ while(shown<end)pending[shown++]()
+ more.hidden=shown>=count
+ if(more.hidden)observer?.disconnect()
+ else more.textContent='Show more · '+(count-shown)+' remaining'
+}
+appendNext(Math.max(batch,keep))
+if(!more.hidden&&'IntersectionObserver' in window){
+ const watch=new IntersectionObserver(entries=>{
+ if(observer===watch&&entries.some(e=>e.isIntersecting))appendNext()
+ },{rootMargin:'250px 0px'})
+ observer=watch
+ observer.observe(more)
+}
 total.textContent=count+(only?' saved job':' open position')+(count===1?'':'s')
 if(!count)list.innerHTML='<div class=empty>'+(only&&!marks.size?'Use the bookmark on a job to save it here.':'No positions match these filters.')+'<button class=pill onclick="reset()">Show all jobs</button></div>'
 }
 render()
+const groups=[
+ ['Job boards',[
+ ['karriere.at','www.karriere.at'],['LinkedIn Jobs','www.linkedin.com/jobs/'],['DER STANDARD Jobs','jobs.derstandard.at'],['Indeed Austria','at.indeed.com'],['StepStone Austria','www.stepstone.at'],['jobs.at','www.jobs.at'],['XING Jobs','www.xing.com/jobs']]],
+ ['Design & technology',[
+ ['dasauge','dasauge.at'],['designaustria','www.designaustria.at'],['DEVjobs','devjobs.at'],['Dribbble Jobs','dribbble.com/jobs'],['Behance Jobs','www.behance.net/joblist']]],
+ ['Creative networks',[
+ ['Creative Styria','creative-styria.at'],['Creativ Club Austria','creativclub.at']]],
+ ['Agencies & studios',[
+ ['Room meets Freiland','roommeetsfreiland.com/jobs/'],['V!MA','www.dievima.at/de/jobs.html'],['LOOP','www.agentur-loop.com/careers'],['dotsandlines','www.dotsandlines.io/en/'],['In The Headroom','www.intheheadroom.com/we-are-hiring/'],['Design Network','www.designnetwork.at/en/jobs'],['ACC','acc.cc/karriere/']]],
+ ['Employer career pages',[
+ ['JOIN','join.com'],['Personio','www.personio.com']]]
+]
+document.getElementById('sources').onclick=()=>show('<h2>Where we search</h2><p>Every morning around 08:00 Vienna time, the search looks for design jobs in Vienna and Innsbruck in English and German. These are our regular sources. Access varies, and some listings require a sign-in.</p>'+groups.map(([name,links])=>'<section class="directory"><h3>'+name+'</h3>'+links.map(([site,host])=>'<a class="example" target="_blank" rel="noopener noreferrer" href="https://'+host+'">'+site+'</a>').join('')+'</section>').join('')+'<p>We also check companies’ own hiring pages. When a job appears on several sites, we keep one listing and prefer a direct application link.</p><h3>Employee reviews</h3><p><a class="example" target="_blank" rel="noopener noreferrer" href="https://www.kununu.com/at">kununu</a> supplies the employer ratings. Open a job to see the review count, source and scoring details.</p>')
