@@ -1,13 +1,25 @@
 const $=id=>document.getElementById(id)
 const {jobs,checked,fresh}=board
 const marks=new Set(JSON.parse(localStorage.getItem('savedComics')||'[]'))
-const icons={pin:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M2 12h20M12 2q-9 10 0 20q9-10 0-20',cash:'M2 5h20v14H2zM15 12a3 3 0 1 0-6 0a3 3 0 1 0 6 0M5 12h.2M19 12h-.2',level:'M4 20v-4h3v4zM11 20V10h3v10zM18 20V4h3v16z',mark:'M5 3h14v18l-7-5-7 5z',down:'M6 9l6 6 6-6',book:'M3 4h18v16H3zM3 12h18M10 4v8M15 12v8',arrow:'M5 19L19 5M6 5h13v13',time:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 6v6l4 2'}
+const icons={pen:'M4 20l2-6L18 2l4 4L10 18zM15 5l4 4M6 14l4 4',pin:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M2 12h20M12 2q-9 10 0 20q9-10 0-20',cash:'M2 5h20v14H2zM15 12a3 3 0 1 0-6 0a3 3 0 1 0 6 0M5 12h.2M19 12h-.2',level:'M4 20v-4h3v4zM11 20V10h3v10zM18 20V4h3v16z',mark:'M5 3h14v18l-7-5-7 5z',down:'M6 9l6 6 6-6',book:'M3 4h18v16H3zM3 12h18M10 4v8M15 12v8',arrow:'M5 19L19 5M6 5h13v13',time:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 6v6l4 2'}
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[k]+'"/></svg>'
 const esc=v=>v.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
 const menus=[['format','All formats','book'],['payment','All pay types','cash'],['level','All levels','level']]
 $('filters').innerHTML=menus.map(([key,title,glyph])=>'<label>'+icon(glyph)+'<select id="'+key+'" aria-label="'+title+'"><option value="">'+title+'</option>'+[...new Set(jobs.map(j=>j[key]))].sort().map(v=>'<option>'+esc(v)+'</option>').join('')+'</select>'+icon('down')+'</label>').join('')+'<div class="quality"><button id="quoted" role="switch" aria-checked="false"><span class="track"></span>Budget listed</button></div>'
 document.querySelector('.row small').textContent='Checked '+new Date(checked+'T12:00Z').toLocaleDateString('en-GB',{timeZone:'Europe/Vienna',day:'numeric',month:'short',year:'numeric'})
-let only=false,quoted=false,observer,limit=8
+let only=false,quoted=false,observer,limit=8,category=''
+const categories=[['allArt',''],['comicArt','Comics'],['otherArt','Illustration']]
+function updateFormats(){
+ const formats=[...new Set(jobs.filter(j=>!category||category===j.group).map(j=>j.format))].sort()
+ $('format').innerHTML='<option value="">All formats</option>'+formats.map(v=>'<option>'+esc(v)+'</option>').join('')
+ $('format').value=''
+}
+for(const [id,value] of categories)$(id).onclick=()=>{
+ if(category===value)return
+ category=value
+ updateFormats()
+ render()
+}
 function show(html){
  $('content').innerHTML=html
  $('modal').showModal()
@@ -15,6 +27,7 @@ function show(html){
 }
 function reset(){
  menus.forEach(([key])=>$(key).value='')
+ category='';updateFormats()
  quoted=only=false
  render()
 }
@@ -22,8 +35,9 @@ $('home').onclick=reset
 $('filters').onchange=()=>render()
 $('quoted').onclick=()=>{quoted=!quoted;render()}
 $('saved').onclick=()=>{only=!only;render()}
-$('sources').onclick=()=>show('<h2>Worldwide comic work</h2><p>We look for paid comic illustration projects that explicitly invite remote applications worldwide. We check client briefs and studio hiring pages, and exclude region-limited jobs, unpaid collaborations and portfolio directories.</p><h3>Current sources</h3>'+[...new Set(jobs.map(j=>j.source))].map(s=>'<p>'+esc(s)+' · '+jobs.filter(j=>j.source===s).length+' listings</p>').join('')+'<p>Each project links to its original brief. A platform account may be required. Confirm availability, deadlines, payment and usage rights with the client before starting.</p>')
+$('sources').onclick=()=>show('<h2>Worldwide illustration work</h2><p>We look for paid comic and illustration projects that explicitly invite remote applications worldwide. We check client briefs and studio hiring pages, and exclude region-limited jobs, unpaid collaborations and portfolio directories.</p><h3>Current sources</h3>'+[...new Set(jobs.map(j=>j.source))].map(s=>'<p>'+esc(s)+' · '+jobs.filter(j=>j.source===s).length+' listings</p>').join('')+'<p>Each project links to its original brief. A platform account may be required. Confirm availability, deadlines, payment and usage rights with the client before starting.</p>')
 function header(){
+ for(const [id,value] of categories)$(id).setAttribute('aria-pressed',category===value)
  $('saved').innerHTML=icon('mark')+(only?'All jobs':'Saved jobs')+' <span class="count">'+jobs.filter(j=>marks.has(j.url)).length+'</span>'
  $('quoted').setAttribute('aria-checked',quoted)
 }
@@ -31,7 +45,7 @@ function card(job){
  const {title,source,client,format,payment,pay,level,scope,details,terms,url}=job
  const article=document.createElement('article')
  const tag='<span class="badge regular">'+esc(format)+'</span>'+(fresh.includes(url)?'<span class="badge">New</span>':'')
- const stamp='<div class="logo panelInk" aria-hidden="true">'+icon('book')+'</div>'
+ const stamp='<div class="logo panelInk" aria-hidden="true">'+icon(job.group==='Comics'?'book':'pen')+'</div>'
  const meta='<div class="meta"><strong>'+esc(client)+'</strong><span>'+icon('pin')+'Remote worldwide</span><span>'+icon('cash')+esc(pay||payment+' · rate not listed')+'</span><span>'+icon('level')+esc(level)+'</span></div>'
  const timing='<div class="scope">'+icon('time')+esc(scope)+'</div>'
  article.innerHTML=stamp+'<div class="details"><div class="line"><button class="title">'+esc(title)+'</button>'+tag+'</div>'+meta+timing+'</div><button class="save" aria-label="Save '+esc(title)+'" aria-pressed="'+marks.has(url)+'">'+icon('mark')+'</button>'+icon('arrow')
@@ -50,7 +64,7 @@ function card(job){
 function render(size=8){
  observer?.disconnect()
  header()
- const matches=jobs.filter(j=>(!only||marks.has(j.url))&&(!quoted||j.pay)&&menus.every(([key])=>!$(key).value||$(key).value===j[key]))
+ const matches=jobs.filter(j=>(!category||j.group===category)&&(!only||marks.has(j.url))&&(!quoted||j.pay)&&menus.every(([key])=>!$(key).value||$(key).value===j[key]))
  const list=$('list'),more=$('more')
  list.innerHTML=''
  limit=0
@@ -65,7 +79,7 @@ function render(size=8){
  more.onclick=()=>append(8)
  append(size)
  if(!matches.length){
-  list.innerHTML='<div class="empty">'+(only&&!jobs.some(j=>marks.has(j.url))?'Bookmark a comic project to save it here.':'No projects match these filters.')+'<button class="pill">Show all projects</button></div>'
+  list.innerHTML='<div class="empty">'+(only&&!jobs.some(j=>marks.has(j.url))?'Bookmark a project to save it here.':'No projects match these filters.')+'<button class="pill">Show all projects</button></div>'
   list.querySelector('button').onclick=reset
  }else if(!more.hidden&&'IntersectionObserver' in window){
   const watch=new IntersectionObserver(entries=>{if(observer===watch&&entries.some(e=>e.isIntersecting))append(8)},{rootMargin:'250px 0px'})

@@ -1,5 +1,5 @@
 {
-  "revision": 1,
+  "revision": 2,
   "checked": "2026-12-23",
   "jobs": [
     {
@@ -13,7 +13,22 @@
       "details": "Develop characters and draw finished pencils from an English script for young readers. Include sequential samples, your rate and availability. Inking, colour and lettering are handled separately.",
       "terms": "Character design is priced separately. No AI artwork. One hire is recorded and interviews are ongoing. Confirm availability before applying.",
       "source": "Upwork",
-      "url": "https://www.upwork.com/freelance-jobs/apply/Comic-Book-Penciler-for-Children-Adventure-Comics-Long-Term-Collaboration_~022133149625663282235/"
+      "url": "https://www.upwork.com/freelance-jobs/apply/Comic-Book-Penciler-for-Children-Adventure-Comics-Long-Term-Collaboration_~022133149625663282235/",
+      "group": "Comics"
+    },
+    {
+      "group": "Illustration",
+      "title": "Medical illustrator & animator",
+      "client": "Nuviscia",
+      "format": "Medical art",
+      "payment": "Hourly",
+      "pay": "US$12–26 / hour",
+      "level": "Intermediate",
+      "scope": "Over 30 h/week · 6+ months",
+      "details": "Turn physician-reviewed material into 2D and 3D visuals for public health education. Include relevant anatomy or explainer samples.",
+      "terms": "Shortlisted candidates complete a paid trial.",
+      "source": "Upwork",
+      "url": "https://www.upwork.com/freelance-jobs/apply/Medical-Illustrator-Animation-Designer-Health-Education-Explainers_~022124035084859472994/"
     },
     {
       "title": "Manga artist for Japanese publishers",
@@ -26,7 +41,22 @@
       "details": "Choose a current brief. Send finished digital black-and-white manga pages with screentones, read right to left. Japanese fluency is optional. The example romance series offers ¥6,000 per page for finished art or ¥7,000 for solo production, tax included.",
       "terms": "Rates vary by brief. Selection work, including concept and character proposals, is unpaid. No AI-generated pages.",
       "source": "Mangatari",
-      "url": "https://www.mangatari.co.jp/en/work/"
+      "url": "https://www.mangatari.co.jp/en/work/",
+      "group": "Comics"
+    },
+    {
+      "group": "Illustration",
+      "title": "Children’s picture book illustrator",
+      "client": "Independent client",
+      "format": "Books",
+      "payment": "Fixed price",
+      "pay": "US$1,000 budget",
+      "level": "Intermediate",
+      "scope": "About 14 spreads and a cover",
+      "details": "Create a colourful neighbourhood cast for the first book in a planned series. Start with a main character design and one finished spread. Include a quote and timeline.",
+      "terms": "The author requests ownership of the artwork.",
+      "source": "Upwork",
+      "url": "https://www.upwork.com/freelance-jobs/apply/Illustrator-for-children-picture-book-series-bold-cartoony-style_~022133639409684843477/"
     },
     {
       "title": "Cyberpunk graphic novel artist",
@@ -39,7 +69,22 @@
       "details": "Illustrate the second volume of Kryptsec Chronicles from supplied scripts and designs. Deliver one episode a month, with 40 or more panels per episode. Submit finished sequences in colour. Specialists in individual production stages may also apply.",
       "terms": "Kryptsec retains the artwork rights. The illustrator receives credit.",
       "source": "Upwork",
-      "url": "https://www.upwork.com/freelance-jobs/apply/Comic-Artist-for-Cyberpunk-Graphic-Novel-Book_~022132884108860651817/"
+      "url": "https://www.upwork.com/freelance-jobs/apply/Comic-Artist-for-Cyberpunk-Graphic-Novel-Book_~022132884108860651817/",
+      "group": "Comics"
+    },
+    {
+      "group": "Illustration",
+      "title": "Portrait & botanical illustrator",
+      "client": "Independent client",
+      "format": "Packaging",
+      "payment": "Fixed price",
+      "pay": "US$100 budget",
+      "level": "Expert",
+      "scope": "Two-person portrait and three spices",
+      "details": "Draw a vintage-style double portrait from photographs and provide a separate set of spice illustrations for a new food label.",
+      "terms": "The client supplies an AI-assisted reference. Final art must be hand-drawn. Full commercial rights requested.",
+      "source": "Upwork",
+      "url": "https://www.upwork.com/freelance-jobs/apply/Hand-Drawn-Portraits-People-Spice-Illustrations-for-Food-Packaging_~022133416719365729668/"
     },
     {
       "title": "Webtoon artist for a first chapter",
@@ -52,7 +97,22 @@
       "details": "Turn a completed script into the opening chapter of a webtoon. The client will negotiate the hourly rate. Further chapters depend on the first commission.",
       "terms": "",
       "source": "Upwork",
-      "url": "https://www.upwork.com/freelance-jobs/apply/Manga-Comic-artist-wanted-for-finished-script_~022134048812566820320/"
+      "url": "https://www.upwork.com/freelance-jobs/apply/Manga-Comic-artist-wanted-for-finished-script_~022134048812566820320/",
+      "group": "Comics"
+    },
+    {
+      "group": "Illustration",
+      "title": "Pen-and-ink fantasy illustrator",
+      "client": "Independent client",
+      "format": "Books",
+      "payment": "Fixed price",
+      "pay": "US$2,000 budget",
+      "level": "Intermediate",
+      "scope": "12 scenes and 15–16 small graphics",
+      "details": "Illustrate a New Mexico science fantasy adventure in black and white. The brief includes landscape scenes, expressive characters, notes and scientific diagrams.",
+      "terms": "Paid trial before the full commission. The author requests commercial print and digital rights.",
+      "source": "Upwork",
+      "url": "https://www.upwork.com/freelance-jobs/apply/Illustrator-Needed-for-Whimsical-Science-Fantasy-Adventure-Book_~022135039039143090691/"
     },
     {
       "title": "Superhero comic strip artist",
@@ -65,7 +125,22 @@
       "details": "Design a colourful superhero strip for the first magazine issue. The brief includes dynamic page layouts, character acting and lettering. Show finished comic pages ready for publication.",
       "terms": "",
       "source": "Upwork",
-      "url": "https://www.upwork.com/freelance-jobs/apply/Comic-Book-Artist-for-Superhero-Comic-Strip_~022129472233443241487/"
+      "url": "https://www.upwork.com/freelance-jobs/apply/Comic-Book-Artist-for-Superhero-Comic-Strip_~022129472233443241487/",
+      "group": "Comics"
+    },
+    {
+      "group": "Illustration",
+      "title": "Gothic visual novel illustrator",
+      "client": "Independent client",
+      "format": "Game art",
+      "payment": "Fixed price",
+      "pay": "US$500 budget",
+      "level": "Intermediate",
+      "scope": "About 10 scenes, poses and expressions",
+      "details": "Match the existing painterly style of an interactive novel. Create environments and narrative scenes plus new expressions for the cast.",
+      "terms": "Shortlisted artists receive a paid test. Confirm the final per-asset rates and milestones.",
+      "source": "Upwork",
+      "url": "https://www.upwork.com/freelance-jobs/apply/Gothic-Narrative-Environment-Illustrator-for-Visual-Novel_~022130228727764204274/"
     },
     {
       "title": "Action comedy storyboard artist",
@@ -78,7 +153,22 @@
       "details": "Refine rough layouts for an action comedy script into polished 300 dpi Photoshop boards. Send a flat fee quote and samples of action or comedy work. The client requests prior experience despite the entry-level tag.",
       "terms": "Individual freelancers only. No AI tools. A signed contract is required.",
       "source": "Upwork",
-      "url": "https://www.upwork.com/freelance-jobs/apply/Storyboard-Artist-Needed-for-Action-Comedy-Comic-Script_~022130936444360712780/"
+      "url": "https://www.upwork.com/freelance-jobs/apply/Storyboard-Artist-Needed-for-Action-Comedy-Comic-Script_~022130936444360712780/",
+      "group": "Comics"
+    },
+    {
+      "group": "Illustration",
+      "title": "Brand illustrator for online shops",
+      "client": "Creative agency",
+      "format": "Branding",
+      "payment": "Fixed price",
+      "pay": "US$200 budget",
+      "level": "Expert",
+      "scope": "Spot art, icons and hero illustrations",
+      "details": "Draw a playful family of illustrations for websites, email and social campaigns. Share two to five examples of flat colour and hand lettering.",
+      "terms": "Editable source files required. Check the original brief for application instructions.",
+      "source": "Upwork",
+      "url": "https://www.upwork.com/freelance-jobs/apply/Illustrator-for-Playful-Bold-Brand-Illustrations-Graza-style_~022130213391648144114/"
     },
     {
       "title": "Manga artist for ongoing stories",
@@ -91,7 +181,22 @@
       "details": "Draw characters, plan storyboards and illustrate manga panels across multiple assignments. The client wants consistent designs and reliable delivery.",
       "terms": "",
       "source": "Upwork",
-      "url": "https://www.upwork.com/freelance-jobs/apply/Manga-Artist-for-Ongoing-Projects_~022131024826688691896/"
+      "url": "https://www.upwork.com/freelance-jobs/apply/Manga-Artist-for-Ongoing-Projects_~022131024826688691896/",
+      "group": "Comics"
+    },
+    {
+      "group": "Illustration",
+      "title": "Hand-drawn book cover artist",
+      "client": "Independent client",
+      "format": "Books",
+      "payment": "Fixed price",
+      "pay": "US$250 budget",
+      "level": "Intermediate",
+      "scope": "Print and digital book cover",
+      "details": "Create original artwork for a book cover suitable for self-publishing. Send examples of completed, hand-drawn covers.",
+      "terms": "No AI-generated artwork.",
+      "source": "Upwork",
+      "url": "https://www.upwork.com/freelance-jobs/apply/Hand-Drawn-Book-Cover-Illustration_~022130092658236027479/"
     },
     {
       "title": "American-style comic book artist",
@@ -104,7 +209,22 @@
       "details": "Develop characters, plan panel layouts and illustrate full pages from supplied dialogue and visual references. Include a portfolio of American-style comics.",
       "terms": "Confirm how many pages and revisions the budget covers.",
       "source": "Upwork",
-      "url": "https://www.upwork.com/freelance-jobs/apply/American-Style-Comic-Book-Artist_~022133256320297601067/"
+      "url": "https://www.upwork.com/freelance-jobs/apply/American-Style-Comic-Book-Artist_~022133256320297601067/",
+      "group": "Comics"
+    },
+    {
+      "group": "Illustration",
+      "title": "2D game artist for ship designs",
+      "client": "Independent game team",
+      "format": "Game art",
+      "payment": "Per artwork",
+      "pay": "",
+      "level": "Intermediate",
+      "scope": "Remote contract · hours not listed",
+      "details": "Draw ships for a game. The team wants environmental artwork samples and welcomes illustrators without games industry experience.",
+      "terms": "No generative AI. The platform lists US$50 but the client requests your own commission rate. Confirm the scope before starting.",
+      "source": "Upwork",
+      "url": "https://www.upwork.com/freelance-jobs/apply/Digital-Artist-Illustrator_~022134817452944131115/"
     },
     {
       "title": "Action manga character artist",
@@ -117,7 +237,22 @@
       "details": "Draw original fighters and action sequences for a fantasy manga. Submit character art, consecutive pages and separate rates for design, line work and finished pages.",
       "terms": "The budget covers the test only. The client requires broad commercial rights and permission for AI-assisted changes and generation of additional artwork.",
       "source": "Upwork",
-      "url": "https://www.upwork.com/freelance-jobs/apply/Manga-Artist-Wanted-Original-Character-Designs-Dynamic-Action-Scenes-Long-Term-Paid-Project_~022133382602934257583/"
+      "url": "https://www.upwork.com/freelance-jobs/apply/Manga-Artist-Wanted-Original-Character-Designs-Dynamic-Action-Scenes-Long-Term-Paid-Project_~022133382602934257583/",
+      "group": "Comics"
+    },
+    {
+      "group": "Illustration",
+      "title": "Packaging illustrator for toys",
+      "client": "Imagimags",
+      "format": "Packaging",
+      "payment": "Fixed price",
+      "pay": "US$600 budget",
+      "level": "Intermediate",
+      "scope": "One new packaging sleeve",
+      "details": "Illustrate a new product sleeve using an existing template. Match the current drawing style and product labels, then deliver press-ready artwork.",
+      "terms": "Include a packaging portfolio, quote and turnaround time.",
+      "source": "Upwork",
+      "url": "https://www.upwork.com/freelance-jobs/apply/Packaging-Designer-Illustrator-for-Ongoing-Product-Range_~022129795186231111808/"
     },
     {
       "title": "Fantasy comic inker",
@@ -130,7 +265,36 @@
       "details": "Ink supplied sketches for a fantasy series and hand off layered Photoshop or Clip Studio files. Include your page rate, weekly capacity and samples of characters and environments.",
       "terms": "The platform shows a US$20 fixed amount but the brief asks for a page quote. Confirm the price before starting. No AI-generated art.",
       "source": "Upwork",
-      "url": "https://www.upwork.com/freelance-jobs/apply/Comic-Book-Line-Artist_~022127524362435097168/"
+      "url": "https://www.upwork.com/freelance-jobs/apply/Comic-Book-Line-Artist_~022127524362435097168/",
+      "group": "Comics"
+    },
+    {
+      "group": "Illustration",
+      "title": "Pet character designer for a mobile app",
+      "client": "Independent client",
+      "format": "Character art",
+      "payment": "Fixed price",
+      "pay": "US$100 budget",
+      "level": "Intermediate",
+      "scope": "About 30 pets plus accessories",
+      "details": "Create a consistent set of expressive pets, clothing and backgrounds with flat shapes and soft colours. Include samples, availability and an estimate.",
+      "terms": "Confirm how many assets the posted budget covers.",
+      "source": "Upwork",
+      "url": "https://www.upwork.com/freelance-jobs/apply/Illustrator-Character-Designer_~022127560169328295288/"
+    },
+    {
+      "group": "Illustration",
+      "title": "Humorous children’s book illustrator",
+      "client": "Independent client",
+      "format": "Books",
+      "payment": "Fixed price",
+      "pay": "US$2,000 budget",
+      "level": "Expert",
+      "scope": "Interior, cover and marketing art · Jan–Feb 2027",
+      "details": "Illustrate a square picture book using expressive characters and visual humour. Prepare print-ready colour files and supply a completion schedule.",
+      "terms": "No AI art. The illustrator retains copyright and the author requests an exclusive book and marketing licence.",
+      "source": "Upwork",
+      "url": "https://www.upwork.com/freelance-jobs/apply/Children-Book-Illustrator_~022127898831171081847/"
     }
   ],
   "fresh": []
