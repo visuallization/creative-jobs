@@ -1,6 +1,563 @@
 {
-  "checked": "2026-12-23",
   "jobs": [
+    [
+      "Senior UI/UX Designer",
+      "dotsandlines",
+      "Vienna",
+      "Full-time / Part-time",
+      "€56,000+ / year",
+      4,
+      {
+        "ratings": [
+          5,
+          5,
+          4,
+          4,
+          3
+        ],
+        "notes": [
+          "Lead creative direction from kickoff to launch.",
+          "City Airport Train shows how workshops shaped a simpler ticket purchase.",
+          "Complex digital services for several industries.",
+          "Flexible hours and location.",
+          "Further training is offered."
+        ],
+        "sample": "https://www.dotsandlines.io/en/solutions/cat/",
+        "annual": 56000
+      },
+      "d&l",
+      "#dcd4ff",
+      "black",
+      "Lead digital projects from discovery and concept through design handoff. Based in Vienna or Salzburg. Confirm prorated pay for part-time hours.",
+      "https://www.dotsandlines.io/en/jobs/senior-ux-ui-designer/"
+    ],
+    [
+      "Senior Designer",
+      "In The Headroom",
+      "Innsbruck",
+      "",
+      "",
+      1,
+      {
+        "ratings": [
+          4,
+          null,
+          4,
+          null,
+          null
+        ],
+        "notes": [
+          "Take responsibility for brand concepts and delivery.",
+          "",
+          "Work across print and digital for international clients.",
+          "",
+          ""
+        ],
+        "sample": "",
+        "annual": null
+      },
+      "ITH",
+      "#ffe599",
+      "black",
+      "Lead visual concepts across digital and print. The studio asks for three years in design or branding and excellent German and English. See Senior Designer on the hiring page.",
+      "https://www.intheheadroom.com/we-are-hiring/#senior-designer"
+    ],
+    [
+      "Product Designer",
+      "Innerspace",
+      "Innsbruck",
+      "Full-time",
+      "€50,000+ / year",
+      4,
+      {
+        "ratings": [
+          4,
+          4,
+          4,
+          3,
+          2
+        ],
+        "notes": [
+          "Design workflows and maintain the design system.",
+          "The cleanroom simulator turns procedural training into interactive practice.",
+          "Translate pharmaceutical process data into usable tools.",
+          "Flexible hours and a transport package.",
+          "English and German courses."
+        ],
+        "sample": "https://www.innerspace.eu/app/uploads/2026/08/Innerspace_Frame-by-Frame%C2%AE_Product_Guide.pdf#page=14",
+        "annual": 50000
+      },
+      "IS",
+      "#c5eee7",
+      "black",
+      "Turn pharmaceutical manufacturing data into intuitive workflows and product views. Collaborate with domain experts and maintain a shared design system.",
+      "https://innerspace.jobs.personio.de/job/2863184?language=en"
+    ],
+    [
+      "Digital Advertising Designer",
+      "DER STANDARD",
+      "Vienna",
+      "Part-time",
+      "€1,936+ / month",
+      1,
+      {
+        "ratings": [
+          2,
+          2,
+          3,
+          3,
+          null
+        ],
+        "notes": [
+          "Adapt advertising concepts to client specifications.",
+          "Desktop and mobile ad formats show production range, with limited process detail.",
+          "Combine HTML5 banners with site styling and scripting.",
+          "Home office and a 22-hour week.",
+          ""
+        ],
+        "sample": "https://sales.derstandard.at/salesimmobilien/salesimmobilien-online/werbeformen-fuer-ihre-imagewerbung/",
+        "annual": null
+      },
+      "DS",
+      "#ffd7db",
+      "black",
+      "Create HTML5 advertising banners and adapt website styles and scripts for campaigns. Salary shown for 22 hours a week. Home office available.",
+      "https://jobs.derstandard.at/detail/3872e81f-2001-3f76-a444-3962fd1e18ea"
+    ],
+    [
+      "Senior UX Consultant / Designer",
+      "Evolit",
+      "Vienna",
+      "Full-time / Part-time",
+      "€50,400+ / year",
+      4,
+      {
+        "ratings": [
+          5,
+          4,
+          5,
+          4,
+          5
+        ],
+        "notes": [
+          "Lead discovery workshops, research and prototypes.",
+          "The GIP web client redesign addresses complex transport data workflows.",
+          "Untangle specialist B2B workflows through user research.",
+          "Flexible remote arrangements plus a transit pass.",
+          "Ten hours of professional coaching per year."
+        ],
+        "sample": "https://www.evolit.com/blog/gip-web-client-oevdat/",
+        "annual": 50400
+      },
+      "EV",
+      "#cee4ff",
+      "black",
+      "Lead workshops and user research, then prototype complex B2B software. Home office available. Confirm part-time compensation with Evolit.",
+      "https://www.karriere.at/jobs/10040470"
+    ],
+    [
+      "UI/UX Designer",
+      "In The Headroom",
+      "Innsbruck",
+      "Full-time",
+      "",
+      4,
+      {
+        "ratings": [
+          5,
+          null,
+          4,
+          null,
+          null
+        ],
+        "notes": [
+          "Lead the design process from research to prototypes.",
+          "",
+          "Combine interaction design and visual systems for agency clients.",
+          "",
+          ""
+        ],
+        "sample": "",
+        "annual": null
+      },
+      "ITH",
+      "#ffe599",
+      "black",
+      "Lead research, user flows, visual design and prototyping at the Innsbruck studio. The position is 40 hours a week. See UI/UX Designer on the hiring page.",
+      "https://www.intheheadroom.com/we-are-hiring/#ui-ux-designer"
+    ],
+    [
+      "Video & Motion Designer",
+      "AD Consult",
+      "Vienna",
+      "Full-time",
+      "€55,000+ / year",
+      1,
+      {
+        "ratings": [
+          4,
+          4,
+          4,
+          null,
+          null
+        ],
+        "notes": [
+          "Develop and present original motion concepts.",
+          "Wunschhaus shows an identity refresh within a wider branding portfolio.",
+          "Mix animation, editing and AI-assisted production.",
+          "",
+          ""
+        ],
+        "sample": "https://adconsult.at/projekte/",
+        "annual": 55000
+      },
+      "AD",
+      "#ffcc99",
+      "black",
+      "Animate logos, typography and explanatory graphics, edit videos and use AI tools for image and video production. Salary based on 40 hours.",
+      "https://www.karriere.at/jobs/10041363"
+    ],
+    [
+      "UX Designer",
+      "Raiffeisen Digital",
+      "Vienna",
+      "Full-time",
+      "€4,061+ / month",
+      4,
+      {
+        "ratings": [
+          4,
+          3,
+          4,
+          4,
+          null
+        ],
+        "notes": [
+          "Shape services and translate research into design recommendations.",
+          "Mein ELBA shows a range of mobile banking tasks.",
+          "Design consistent banking experiences across platforms.",
+          "Up to half of working time can be remote.",
+          ""
+        ],
+        "sample": "https://www.raiffeisen.at/de/online-banking/apps/mein-elba-app/funktionen.html",
+        "annual": 56854
+      },
+      "RD",
+      "#ffef71",
+      "black",
+      "Turn user research into design recommendations and create consistent experiences across banking services and platforms.",
+      "https://www.karriere.at/jobs/7894882"
+    ],
+    [
+      "UX/UI Design Internship",
+      "Bosch Austria",
+      "Vienna",
+      "Full-time / Part-time",
+      "€38,948 / year (FTE)",
+      4,
+      {
+        "ratings": [
+          3,
+          null,
+          4,
+          4,
+          3
+        ],
+        "notes": [
+          "Design and improve interactions within an internship.",
+          "",
+          "Prototype software for the automotive powertrain team.",
+          "Mobile work and flexible hours from 20 hours a week.",
+          "Training opportunities are listed."
+        ],
+        "sample": "",
+        "annual": null
+      },
+      "B",
+      "#f8c5c6",
+      "black",
+      "Improve software usability, prototype interactions and design interfaces. At least 20 hours a week for 12 months or longer. Salary based on 38.5 hours.",
+      "https://www.karriere.at/jobs/7927838"
+    ],
+    [
+      "Product Designer",
+      "VERITAS",
+      "Vienna",
+      "Part-time",
+      "€49,000+ / year (FTE)",
+      4,
+      {
+        "ratings": [
+          4,
+          4,
+          4,
+          4,
+          null
+        ],
+        "notes": [
+          "Develop learning products from problem definition to prototypes.",
+          "Scook links digital textbooks to practice and interactive exercises.",
+          "Combine physical and digital learning experiences.",
+          "A 25-hour week with flexitime and hybrid work.",
+          ""
+        ],
+        "sample": "https://www.veritas.at/scook",
+        "annual": 49000
+      },
+      "V",
+      "#c8ebdc",
+      "black",
+      "Research learning experiences and design user journeys, wireframes and prototypes. Work 25 hours per week in Vienna or Linz. Salary is the full-time equivalent.",
+      "https://www.veritas.at/offene-stellen"
+    ],
+    [
+      "Senior Product Designer",
+      "BIG BLUE MARBLE",
+      "Vienna",
+      "Full-time",
+      "€52,000–73,000 / year",
+      4,
+      {
+        "ratings": [
+          4,
+          3,
+          5,
+          5,
+          null
+        ],
+        "notes": [
+          "Own design system improvements and prototype new features.",
+          "The simpli service spans multiple TV delivery methods.",
+          "Design across TVs, hardware, phones and web interfaces.",
+          "Flexitime, home office and additional days off.",
+          ""
+        ],
+        "sample": "https://www.simpli.at/plattformen",
+        "annual": 52000
+      },
+      "BBM",
+      "#b9ceff",
+      "black",
+      "Build design systems and prototype experiences across smart TVs, mobile, web and hardware. Vienna, 38.5 hours per week.",
+      "https://www.karriere.at/jobs/10040110"
+    ],
+    [
+      "Graphic & Web Designer",
+      "V!MA",
+      "Vienna",
+      "Full-time",
+      "€2,600+ / month",
+      1,
+      {
+        "ratings": [
+          3,
+          3,
+          3,
+          1,
+          3
+        ],
+        "notes": [
+          "Run web and print projects with a team.",
+          "The agency shows work spanning web, branding and video for clients including CSEED.",
+          "Mix campaign work with digital and print delivery.",
+          "Office amenities are listed. Scheduling flexibility is unclear.",
+          "Internal and external training."
+        ],
+        "sample": "https://www.dievima.at/",
+        "annual": 36400
+      },
+      "V!",
+      "#ffc4ad",
+      "black",
+      "Design print and web materials for marketing projects in a Vienna agency. The role is 38.5 hours a week with an immediate start.",
+      "https://www.dievima.at/de/jobs.html"
+    ],
+    [
+      "Graphic Designer",
+      "Gauder",
+      "Vienna",
+      "Full-time",
+      "€40,000–60,000 / year",
+      1,
+      {
+        "ratings": [
+          3,
+          null,
+          3,
+          5,
+          null
+        ],
+        "notes": [
+          "Make visual decisions directly with the brand team.",
+          "",
+          "Create multilingual marketplace imagery and infographics.",
+          "Flexible hours, home office and 28 days of leave.",
+          ""
+        ],
+        "sample": "",
+        "annual": 40000
+      },
+      "G",
+      "#e2edff",
+      "black",
+      "Create product imagery, infographics and brand content for European Amazon stores. Permanent position. The ad lists a yearly range and a monthly base from €2,850 paid 14 times, plus a performance bonus.",
+      "https://join.com/companies/gauder/17035966-graphic-designer-m-w-d"
+    ],
+    [
+      "Product / UX Designer",
+      "Genetec",
+      "Vienna",
+      "Full-time",
+      "€60,000+ / year",
+      4,
+      {
+        "ratings": [
+          5,
+          4,
+          5,
+          3,
+          3
+        ],
+        "notes": [
+          "Own discovery, testing and delivery of interaction designs.",
+          "Security Desk uses a consistent task model across multiple monitoring systems.",
+          "Build workflows for monitoring, investigations and response.",
+          "Hybrid schedule with three days in the Vienna office.",
+          "International conferences and language classes."
+        ],
+        "sample": "https://techdocs.genetec.com/r/en-US/Security-Center-User-Guide-5.12/About-Security-Desk",
+        "annual": 60000
+      },
+      "Ge",
+      "#c5eee7",
+      "black",
+      "Research customer needs and prototype monitoring, investigation and response workflows. Permanent role with hybrid work available.",
+      "https://devjobs.at/job/f8b2ec763762ef4dc9d7785e357fbec1"
+    ],
+    [
+      "Graphic Designer",
+      "Room meets Freiland",
+      "Vienna",
+      "Full-time",
+      "",
+      1,
+      {
+        "ratings": [
+          3,
+          4,
+          4,
+          4,
+          null
+        ],
+        "notes": [
+          "Develop concepts and layouts across brand formats.",
+          "Guerilla Bakery connects a brand identity with physical space.",
+          "Move between identity systems, websites and print.",
+          "Flexible hours and home office.",
+          ""
+        ],
+        "sample": "https://roommeetsfreiland.com/portfolio/guerilla-bakery-cafe/",
+        "annual": null
+      },
+      "RMF",
+      "#dcd4ff",
+      "black",
+      "Design brand identities, style guides, typography, websites and brochures at the Vienna studio. The agency specifies 38.5 hours per week.",
+      "https://roommeetsfreiland.com/jobs/"
+    ],
+    [
+      "UI/UX Designer – Parental Leave Cover",
+      "world4you",
+      "Vienna",
+      "Full-time",
+      "€45,738+ / year",
+      4,
+      {
+        "ratings": [
+          4,
+          3,
+          3,
+          4,
+          3
+        ],
+        "notes": [
+          "Use experiments and research to shape customer journeys.",
+          "The site builder connects domain selection and website creation.",
+          "Improve campaign pages and the path to purchase.",
+          "Flexible hours and home office during parental leave cover.",
+          "Internal and external training."
+        ],
+        "sample": "https://www.world4you.com/website/website-erstellen",
+        "annual": 45738
+      },
+      "w4",
+      "#ffe597",
+      "black",
+      "Map customer journeys and structure web pages for campaigns. This is a fixed-term parental leave cover position.",
+      "https://devjobs.at/job/bf6c6cc50f290ae8f945351adb8cf548"
+    ],
+    [
+      "Product Designer",
+      "Speech Processing Solutions",
+      "Vienna",
+      "Full-time",
+      "€60,000–72,000 / year",
+      4,
+      {
+        "ratings": [
+          5,
+          3,
+          5,
+          5,
+          4
+        ],
+        "notes": [
+          "Lead research and help shape product direction.",
+          "SpeechLive connects mobile dictation with cloud transcription.",
+          "Simplify complex professional workflows across products.",
+          "Flexible hours, two remote days and conditional work abroad.",
+          "A dedicated professional development framework."
+        ],
+        "sample": "https://www.speechlive.com/de/faq/",
+        "annual": 60000
+      },
+      "SPS",
+      "#b9ceff",
+      "black",
+      "Lead user research and translate findings into interfaces for professional workflows. Work with product, engineering and commercial teams.",
+      "https://devjobs.at/job/535e17a1803544152fe7dce8ef9e5013"
+    ],
+    [
+      "UX/UI Designer",
+      "Österreichische Lotterien",
+      "Vienna",
+      "Full-time",
+      "€50,400+ / year",
+      4,
+      {
+        "ratings": [
+          4,
+          3,
+          4,
+          4,
+          4
+        ],
+        "notes": [
+          "Shape flows and follow designs through implementation.",
+          "The Lotterien app brings several player tasks into one interface.",
+          "Combine research, prototyping and interaction quality checks.",
+          "Home office and flexible hours.",
+          "A mentoring and buddy programme."
+        ],
+        "sample": "https://www.lotterien.at/stories/stories/die-lotterien-app-glueck-auf-knopfdruck-erleben",
+        "annual": 50400
+      },
+      "ÖL",
+      "#bde9cd",
+      "black",
+      "Turn UX research into wireframes, user flows and interactive prototypes. Work with developers to maintain interaction and visual quality through delivery.",
+      "https://devjobs.at/job/5849e826d381e6c25029e5e562f72538"
+    ],
     [
       "Digital Brand Designer",
       "LOOP",
@@ -8,7 +565,24 @@
       "Full-time",
       "€45,000+ / year",
       1,
-      1,
+      {
+        "ratings": [
+          4,
+          5,
+          5,
+          5,
+          4
+        ],
+        "notes": [
+          "Develop identities and campaigns from concept to delivery.",
+          "The Manner project translates a familiar visual identity across social and web.",
+          "Develop connected brand systems and campaigns across channels.",
+          "Daily choice of office or home plus extra leave.",
+          "LOOP.Horizon workshops, training and language courses."
+        ],
+        "sample": "https://www.agentur-loop.com/cases/manner-sweet-centred-digital-experience",
+        "annual": 45000
+      },
       "LOOP",
       "#181818",
       "white",
@@ -22,7 +596,24 @@
       "Part-time",
       "€2,600+ / month (FTE)",
       1,
-      1,
+      {
+        "ratings": [
+          3,
+          3,
+          4,
+          2,
+          1
+        ],
+        "notes": [
+          "Apply the destination identity and coordinate print production.",
+          "City and regional maps show a consistent wayfinding brief.",
+          "Work across print, digital and physical visitor spaces.",
+          "Part-time hours starting at 32 per week.",
+          "Development is mentioned without a programme."
+        ],
+        "sample": "https://www.innsbruck.info/destination/reisetipps/orts-und-stadtplaene.html",
+        "annual": 36400
+      },
       "INNS’",
       "#ed223d",
       "white",
@@ -36,7 +627,24 @@
       "Full-time",
       "€2,420+ / month",
       2,
-      1,
+      {
+        "ratings": [
+          5,
+          4,
+          5,
+          5,
+          null
+        ],
+        "notes": [
+          "The listing explicitly offers creative independence from concept to final art.",
+          "Personalised patient videos combine medical graphics and multilingual delivery.",
+          "Explain medical procedures through accurate illustrations for patients.",
+          "Remote or hybrid work with flexible hours.",
+          ""
+        ],
+        "sample": "https://medudoc.com/en/platform/patient-education-video/",
+        "annual": 33880
+      },
       "m⁺",
       "#c5eee7",
       "#005655",
@@ -50,7 +658,24 @@
       "Full-time / Part-time",
       "€33,500–42,000 / year",
       1,
-      0,
+      {
+        "ratings": [
+          3,
+          4,
+          4,
+          2,
+          null
+        ],
+        "notes": [
+          "Develop concepts and produce branding and animation.",
+          "WertReal brings regional property brands under one identity.",
+          "Mix campaigns, motion and architectural visualisation.",
+          "Full-time and part-time options.",
+          ""
+        ],
+        "sample": "https://comm.ag/work-details/wertreal-group",
+        "annual": 33500
+      },
       "C.",
       "#e0d8ff",
       "black",
@@ -64,7 +689,24 @@
       "Full-time / Part-time",
       "€2,496.39+ / month (FTE)",
       3,
-      1,
+      {
+        "ratings": [
+          5,
+          null,
+          4,
+          3,
+          null
+        ],
+        "notes": [
+          "Conceive and animate original graphics with direct creative responsibility.",
+          "",
+          "Combine illustrated explainers, typography and animated identities.",
+          "Choose 25 to 40 hours with studio access.",
+          ""
+        ],
+        "sample": "",
+        "annual": 34949
+      },
       "T!",
       "#ffd768",
       "black",
@@ -78,7 +720,24 @@
       "Full-time / Part-time",
       "€3,491.99+ / month (FTE)",
       1,
-      0,
+      {
+        "ratings": [
+          2,
+          2,
+          4,
+          3,
+          null
+        ],
+        "notes": [
+          "Coordinate market versions within established layout standards.",
+          "The bottle range illustrates product variants, with limited insight into artwork decisions.",
+          "Coordinate international layouts and local market adaptations.",
+          "Part-time and home office options.",
+          ""
+        ],
+        "sample": "https://www.mambaby.com/p/mam-easy-active-baby-bottle-270ml-2-months-baby-bottle-single-pack/100015254",
+        "annual": 48888
+      },
       "MAM",
       "#e0edff",
       "#1956af",
@@ -92,12 +751,61 @@
       "",
       "",
       1,
-      0,
+      {
+        "ratings": [
+          1,
+          2,
+          3,
+          null,
+          null
+        ],
+        "notes": [
+          "The brief centres on preparing finished artwork.",
+          "The studio describes a joined-up print and production workflow.",
+          "Production work spans artwork, colour and print preparation.",
+          "",
+          ""
+        ],
+        "sample": "https://bernsteiner.at/grafik-design/",
+        "annual": null
+      },
       "B",
       "#faaf8f",
       "black",
       "Prepare finished artwork and production files for agency clients. Apply with your CV and work samples. Confirm hours and compensation with the studio.",
       "https://bernsteiner.at/jobs/"
+    ],
+    [
+      "Senior Art Director – Motion Design",
+      "Media Apparat",
+      "Vienna",
+      "Full-time / Part-time",
+      "€80,000+ / year (FTE)",
+      1,
+      {
+        "ratings": [
+          5,
+          5,
+          5,
+          5,
+          null
+        ],
+        "notes": [
+          "Lead motion design from the first concept to finished 2D and 3D work.",
+          "The Wienerberger show combined motion tracking, 3D simulation and holographic staging.",
+          "Design for panoramic displays, multi-screen shows and installations.",
+          "Flexible hours, home office and extra leave.",
+          ""
+        ],
+        "sample": "https://mediaapparat.com/en/projekt/200-jahre-wienerberger/",
+        "annual": 80000
+      },
+      "MA",
+      "#e4d6ff",
+      "black",
+      "Design motion graphics and immersive installations in Vienna. Choose 32 or 38.5 hours per week. The advertised salary is for 38.5 hours and scales with hours worked.",
+      "https://at.linkedin.com/jobs/view/motion-design-senior-art-director-m-w-x-at-media-apparat-phq-gmbh-4493648599"
     ]
-  ]
+  ],
+  "checked": "2026-12-23"
 }
