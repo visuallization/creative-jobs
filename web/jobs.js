@@ -31,9 +31,9 @@ const paths={level:'M4 20v-4h3v4zM11 20V10h3v10zM18 20V4h3v16z',pin:'M20 10Q20 1
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>'
 let marks=new Set(JSON.parse(localStorage.formwork||'[]')),only=false,quality=false
 if(marks.delete('https://www.karriere.at/jobs/10038234')){marks.add('https://www.veritas.at/offene-stellen');localStorage.formwork=JSON.stringify([...marks])}
-filters.innerHTML=[['pin','All cities','Vienna','Innsbruck'],['pen','All disciplines','Graphic design','Illustration','UX design'],['level','All levels','Internship','Junior','Mid-level','Senior','Lead','Not specified']].map(([i,...a])=>'<label>'+icon(i)+'<select aria-label="'+(i==='level'?'Seniority level':a[0])+'">'+a.map(v=>'<option>'+v+'</option>').join('')+'</select>'+icon('down')+'</label>').join('')+'<div class="hours" role="group" aria-label="Working hours"><button id="anyHours">All hours</button><button id="partHours">Part-time</button><button id="fullHours">Full-time</button></div><div class=quality><button id=hq role=switch><span class=track></span>'+icon('star')+'High quality</button><button id=why aria-label="Quality criteria">'+icon('info')+'</button></div>'
+filters.innerHTML=[['pin','All cities','Vienna','Innsbruck'],['pen','All disciplines','Graphic design','Illustration','UX design']].map(([i,...a])=>'<label>'+icon(i)+'<select aria-label="'+a[0]+'">'+a.map(v=>'<option>'+v+'</option>').join('')+'</select>'+icon('down')+'</label>').join('')+'<div class="hours" role="group" aria-label="Working hours"><button id="anyHours">All hours</button><button id="partHours">Part-time</button><button id="fullHours">Full-time</button></div><div class=quality><button id=hq role=switch><span class=track></span>'+icon('star')+'High quality</button><button id=why aria-label="Quality criteria">'+icon('info')+'</button></div>'
 const hq=document.getElementById("hq"),why=document.getElementById("why")
-const selects=[...document.querySelectorAll('select')]
+const selects=[...document.querySelectorAll('#filters select')]
 function show(html){content.innerHTML=html;modal.showModal();modal.scrollTop=0}
 const criteria='<p>High quality starts at <b>75 out of 100</b>. Six design factors form the base score. Unverified design factors earn no points. With at least five employee reviews, the base counts for 85% and employee satisfaction for 15%. We round the result to the nearest point. Otherwise the base counts for 100%.</p>'
 const method='<details><summary>How the scores work</summary>'+criteria+'<p>Editorial ratings range from limited scope (1) to strong evidence (5). We look for creative decisions you own, relevant design work with a clear rationale, varied briefs, flexible conditions and concrete learning support. A company’s past work illustrates its design practice. Your assignment may differ.</p><p>Pay compares advertised gross starting figures within UX or graphic design and illustration. We use full-time equivalents, the lower end of ranges and an estimated 14 payments for monthly salaries. Internships and unclear part-time rates are excluded. This small sample mixes experience levels.</p><p>Below 85% of the median earns 4 points. At 85%, 95%, 105% and 115%, the score rises to 8, 12, 16 and 20. At least three figures are required.</p></details>'
@@ -71,9 +71,8 @@ const pending=[]
 jobs.map(row=>({row,a:assess(row,jobs)})).sort((x,y)=>quality?y.a.score-x.a.score:0).forEach(({row,a})=>{
 let [title,co,city,type,pay,field,,logo,bg,color,desc,url,weekly,level,levelNote]=row
 let good=a.high
-let [c,d,seniority]=selects
+let [c,d]=selects
 if(deadlinePassed(url))return
-if(seniority.selectedIndex&&!level.split(" / ").includes(seniority.value))return
 if(only&&!marks.has(url)||quality&&!good||c.selectedIndex&&city!==c.value||d.selectedIndex&&!(field & (1<<(d.selectedIndex-1)))||hours&&!type.toLowerCase().includes(hours.toLowerCase()))return
 count++
 pending.push(()=>{
