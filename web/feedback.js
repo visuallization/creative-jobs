@@ -40,7 +40,7 @@ form.onsubmit=async event=>{
  try{
   requestId??=crypto.randomUUID()
   const res=await fetch('/feedback',{method:'POST',headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({id:requestId,category:fields.get('category'),message:note.value.trim(),website:fields.get('website')}),
+   body:JSON.stringify({id:requestId,board:document.body.classList.contains('ink')?'illustration':'design',category:fields.get('category'),message:note.value.trim(),website:fields.get('website')}),
    signal:AbortSignal.timeout(15000)})
   if(res.status===429){statusText.textContent='Please wait a minute and try again.';return}
   if(![201,204].includes(res.status))throw Error()
