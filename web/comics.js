@@ -1,13 +1,17 @@
 const $=id=>document.getElementById(id)
-const {jobs,checked,fresh}=board
+const {checked,fresh}=board
+const jobs=board.jobs.map(job=>{
+ const format=job.format.trim().replace(/^storyboards?$/i,'Storyboards').replace(/^storybooks?$/i,'Storybooks')
+ return {...job,format}
+})
 const marks=new Set(JSON.parse(localStorage.getItem('savedComics')||'[]'))
 const icons={pen:'M4 20l2-6L18 2l4 4L10 18zM15 5l4 4M6 14l4 4',pin:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M2 12h20M12 2q-9 10 0 20q9-10 0-20',cash:'M2 5h20v14H2zM15 12a3 3 0 1 0-6 0a3 3 0 1 0 6 0M5 12h.2M19 12h-.2',level:'M4 20v-4h3v4zM11 20V10h3v10zM18 20V4h3v16z',mark:'M5 3h14v18l-7-5-7 5z',down:'M6 9l6 6 6-6',book:'M3 4h18v16H3zM3 12h18M10 4v8M15 12v8',arrow:'M5 19L19 5M6 5h13v13',time:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 6v6l4 2'}
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[k]+'"/></svg>'
 const esc=v=>v.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
 const menus=[['format','All formats','book'],['payment','All pay types','cash']]
-$('filters').innerHTML=menus.map(([key,title,glyph])=>'<label>'+icon(glyph)+'<select id="'+key+'" aria-label="'+title+'"><option value="">'+title+'</option>'+[...new Set(jobs.map(j=>j[key]))].sort().map(v=>'<option>'+esc(v)+'</option>').join('')+'</select>'+icon('down')+'</label>').join('')+'<div class="quality"><button id="quoted" role="switch" aria-checked="false"><span class="track"></span>Budget listed</button><button id="wellPaid" role="switch" aria-checked="false"><span class="track"></span>Well paid</button><button id="editRates" aria-label="Set minimum pay rates" title="Set minimum pay rates" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button></div>'
+$('filters').innerHTML=menus.map(([key,title,glyph])=>'<label>'+icon(glyph)+'<select id="'+key+'" aria-label="'+title+'"><option value="">'+title+'</option>'+[...new Set(jobs.map(j=>j[key]))].sort().map(v=>'<option>'+esc(v)+'</option>').join('')+'</select>'+icon('down')+'</label>').join('')+'<div class="quality"><button id="wellPaid" role="switch" aria-checked="false"><span class="track"></span>Well paid</button><button id="editRates" aria-label="Set minimum pay rates" title="Set minimum pay rates" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button></div>'
 document.querySelector('.row small').textContent='Checked '+new Date(checked+'T12:00Z').toLocaleDateString('en-GB',{timeZone:'Europe/Vienna',day:'numeric',month:'short',year:'numeric'})
-let only=false,quoted=false,observer,limit=8,category=''
+let only=false,observer,limit=8,category=''
 const defaults={hour:25,page:100,artwork:100}
 let minimum={...defaults},wellPaid=false
 try{
@@ -73,14 +77,13 @@ function show(html){
 function reset(){
  menus.forEach(([key])=>$(key).value='')
  category='';updateFormats()
- wellPaid=quoted=only=false
+ wellPaid=only=false
  render()
 }
 $('home').onclick=reset
 $('filters').onchange=()=>render()
 $('wellPaid').onclick=()=>{wellPaid=!wellPaid;render()}
 $('editRates').onclick=editRates
-$('quoted').onclick=()=>{quoted=!quoted;render()}
 $('saved').onclick=()=>{only=!only;render()}
 const directories=[
  ['Twine','www.twine.net/jobs/illustrator'],['Work With Indies','www.workwithindies.com'],['Remotive','remotive.com'],['Upwork','www.upwork.com/freelance-jobs/illustration/'],
@@ -98,7 +101,6 @@ function header(){
  $('saved').innerHTML=icon('mark')+(only?'All jobs':'Saved jobs')+' <span class="count">'+jobs.filter(j=>marks.has(j.url)).length+'</span>'
  $('wellPaid').setAttribute('aria-checked',wellPaid)
  $('wellPaid').title=Object.entries(minimum).map(([u,n])=>'US$'+n+' / '+u).join(' · ')
- $('quoted').setAttribute('aria-checked',quoted)
 }
 function card(job){
  const {title,source,client,format,payment,pay,level,scope,details,terms,url}=job
@@ -123,7 +125,7 @@ function card(job){
 function render(size=8){
  observer?.disconnect()
  header()
- const matches=jobs.filter(j=>!deadlinePassed(j.url)&&(!category||j.group===category)&&(!only||marks.has(j.url))&&(!quoted||j.pay)&&(!wellPaid||meetsMinimum(j))&&menus.every(([key])=>!$(key).value||$(key).value===j[key]))
+ const matches=jobs.filter(j=>!deadlinePassed(j.url)&&(!category||j.group===category)&&(!only||marks.has(j.url))&&(!wellPaid||meetsMinimum(j))&&menus.every(([key])=>!$(key).value||$(key).value===j[key]))
  const list=$('list'),more=$('more')
  list.innerHTML=''
  limit=0
