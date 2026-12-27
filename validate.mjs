@@ -1,0 +1,20 @@
+function validQuality(q,pay){
+ if(!q||!Array.isArray(q.ratings)||!Array.isArray(q.notes)||q.ratings.length!==5||q.notes.length!==5)return false
+ if(q.annual!==null&&!(pay&&Number.isInteger(q.annual)&&q.annual>0&&q.annual<10000000))return false
+ if(typeof q.sample!=='string'||(q.sample&&(!URL.canParse(q.sample)||!q.sample.startsWith('https://')||/["'<>\s]/.test(q.sample))))return false
+ if(q.ratings[1]!==null&&!q.sample)return false
+ return q.ratings.every((v,i)=>typeof q.notes[i]==='string'&&q.notes[i].length<700&&!/[<>]/.test(q.notes[i])&&(v===null||(Number.isInteger(v)&&v>=0&&v<=5&&q.notes[i].trim())))
+}
+
+function valid(r){
+ if(!Array.isArray(r)||r.length!==12)return false
+ const [title,company,city,type,pay,field,quality,logo,bg,color,description,url]=r
+ return r.every((v,i)=>[5,6].includes(i)||typeof v==='string'&&v.length<1800&&!/[<>]/.test(v))&&
+ title&&company&&description&&['Vienna','Innsbruck'].includes(city)&&[1,2,3,4,5,6,7].includes(field)&&validQuality(quality,pay)&&
+ [bg,color].every(c=>/^(#[0-9a-f]{6}|white|black)$/i.test(c))&&/^https:\/\/[^"'<>\s\\]+$/.test(url)&&URL.canParse(url)
+}
+const identity=r=>r.slice(0,3).join('|').toLowerCase().replace(/[^a-z0-9äöüß]/g,'')
+
+export function verify({jobs,checked,fresh,revision}){
+ if(!Number.isInteger(revision)||!/^\d{4}-\d{2}-\d{2}$/.test(checked)||!Array.isArray(jobs)||!jobs.every(valid)||new Set(jobs.map(r=>r[11])).size!==jobs.length||new Set(jobs.map(identity)).size!==jobs.length||!fresh.every(url=>jobs.some(j=>j[11]===url)))throw Error('Check listing fields, dates, duplicates, ratings and fresh URLs')
+}

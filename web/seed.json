@@ -1,6 +1,37 @@
 {
   "jobs": [
     [
+      "Senior Art Director – Motion Design",
+      "Media Apparat",
+      "Vienna",
+      "Full-time / Part-time",
+      "€80,000+ / year (FTE)",
+      1,
+      {
+        "ratings": [
+          5,
+          5,
+          5,
+          5,
+          null
+        ],
+        "notes": [
+          "Lead motion design from the first concept to finished 2D and 3D work.",
+          "The Wienerberger show combined motion tracking, 3D simulation and holographic staging.",
+          "Design for panoramic displays, multi-screen shows and installations.",
+          "Flexible hours, home office and extra leave.",
+          ""
+        ],
+        "sample": "https://mediaapparat.com/en/projekt/200-jahre-wienerberger/",
+        "annual": 80000
+      },
+      "MA",
+      "#e4d6ff",
+      "black",
+      "Design motion graphics and immersive installations in Vienna. Choose 32 or 38.5 hours per week. The advertised salary is for 38.5 hours and scales with hours worked.",
+      "https://at.linkedin.com/jobs/view/motion-design-senior-art-director-m-w-x-at-media-apparat-phq-gmbh-4493648599"
+    ],
+    [
       "Senior UI/UX Designer",
       "dotsandlines",
       "Vienna",
@@ -774,38 +805,29 @@
       "black",
       "Prepare finished artwork and production files for agency clients. Apply with your CV and work samples. Confirm hours and compensation with the studio.",
       "https://bernsteiner.at/jobs/"
-    ],
-    [
-      "Senior Art Director – Motion Design",
-      "Media Apparat",
-      "Vienna",
-      "Full-time / Part-time",
-      "€80,000+ / year (FTE)",
-      1,
-      {
-        "ratings": [
-          5,
-          5,
-          5,
-          5,
-          null
-        ],
-        "notes": [
-          "Lead motion design from the first concept to finished 2D and 3D work.",
-          "The Wienerberger show combined motion tracking, 3D simulation and holographic staging.",
-          "Design for panoramic displays, multi-screen shows and installations.",
-          "Flexible hours, home office and extra leave.",
-          ""
-        ],
-        "sample": "https://mediaapparat.com/en/projekt/200-jahre-wienerberger/",
-        "annual": 80000
-      },
-      "MA",
-      "#e4d6ff",
-      "black",
-      "Design motion graphics and immersive installations in Vienna. Choose 32 or 38.5 hours per week. The advertised salary is for 38.5 hours and scales with hours worked.",
-      "https://at.linkedin.com/jobs/view/motion-design-senior-art-director-m-w-x-at-media-apparat-phq-gmbh-4493648599"
     ]
   ],
-  "checked": "2026-12-23"
+  "checked": "2026-12-23",
+  "revision": 4,
+  "fresh": [
+    "https://at.linkedin.com/jobs/view/motion-design-senior-art-director-m-w-x-at-media-apparat-phq-gmbh-4493648599",
+    "https://www.dotsandlines.io/en/jobs/senior-ux-ui-designer/",
+    "https://www.intheheadroom.com/we-are-hiring/#senior-designer",
+    "https://innerspace.jobs.personio.de/job/2863184?language=en",
+    "https://jobs.derstandard.at/detail/3872e81f-2001-3f76-a444-3962fd1e18ea",
+    "https://www.karriere.at/jobs/10040470",
+    "https://www.intheheadroom.com/we-are-hiring/#ui-ux-designer",
+    "https://www.karriere.at/jobs/10041363",
+    "https://www.karriere.at/jobs/7894882",
+    "https://www.karriere.at/jobs/7927838",
+    "https://www.veritas.at/offene-stellen",
+    "https://www.karriere.at/jobs/10040110",
+    "https://www.dievima.at/de/jobs.html",
+    "https://join.com/companies/gauder/17035966-graphic-designer-m-w-d",
+    "https://devjobs.at/job/f8b2ec763762ef4dc9d7785e357fbec1",
+    "https://roommeetsfreiland.com/jobs/",
+    "https://devjobs.at/job/bf6c6cc50f290ae8f945351adb8cf548",
+    "https://devjobs.at/job/535e17a1803544152fe7dce8ef9e5013",
+    "https://devjobs.at/job/5849e826d381e6c25029e5e562f72538"
+  ]
 }
