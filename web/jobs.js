@@ -27,11 +27,11 @@ const {jobs,checked,fresh}=board
 function displayDate(){
 document.querySelector(".row small").textContent="Checked "+new Date(checked+"T12:00Z").toLocaleDateString("en-GB",{timeZone:"Europe/Vienna",day:"numeric",month:"short",year:"numeric"})
 }
-const paths={pin:'M20 10Q20 15 12 22Q4 15 4 10A8 8 0 1 1 20 10M15 10a3 3 0 1 0-6 0a3 3 0 1 0 6 0',pen:'M4 20l2-6L18 2l4 4L10 18zM15 5l4 4M6 14l4 4',bag:'M2 7h20v14H2zM8 7V3h8v4M7 7v14M17 7v14',down:'M6 9l6 6 6-6',mark:'M5 3h14v18l-7-5-7 5z',info:'M22 12a10 10 0 1 0-20 0a10 10 0 1 0 20 0M12 11v5m0-9v.4',star:'M10 3Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 3M19 2v6m-3-3h6',cash:'M2 5h20v14H2zM15 12a3 3 0 1 0-6 0a3 3 0 1 0 6 0M5 12h.2M19 12h-.2',arrow:'M5 19L19 5M6 5h13v13'}
+const paths={level:'M4 20v-4h3v4zM11 20V10h3v10zM18 20V4h3v16z',pin:'M20 10Q20 15 12 22Q4 15 4 10A8 8 0 1 1 20 10M15 10a3 3 0 1 0-6 0a3 3 0 1 0 6 0',pen:'M4 20l2-6L18 2l4 4L10 18zM15 5l4 4M6 14l4 4',bag:'M2 7h20v14H2zM8 7V3h8v4M7 7v14M17 7v14',down:'M6 9l6 6 6-6',mark:'M5 3h14v18l-7-5-7 5z',info:'M22 12a10 10 0 1 0-20 0a10 10 0 1 0 20 0M12 11v5m0-9v.4',star:'M10 3Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 3M19 2v6m-3-3h6',cash:'M2 5h20v14H2zM15 12a3 3 0 1 0-6 0a3 3 0 1 0 6 0M5 12h.2M19 12h-.2',arrow:'M5 19L19 5M6 5h13v13'}
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>'
 let marks=new Set(JSON.parse(localStorage.formwork||'[]')),only=false,quality=false
 if(marks.delete('https://www.karriere.at/jobs/10038234')){marks.add('https://www.veritas.at/offene-stellen');localStorage.formwork=JSON.stringify([...marks])}
-filters.innerHTML=[['pin','All cities','Vienna','Innsbruck'],['pen','All disciplines','Graphic design','Illustration','UX design']].map(([i,...a])=>'<label>'+icon(i)+'<select aria-label="'+a[0]+'">'+a.map(v=>'<option>'+v+'</option>').join('')+'</select>'+icon('down')+'</label>').join('')+'<div class="hours" role="group" aria-label="Working hours"><button id="anyHours">All hours</button><button id="partHours">Part-time</button><button id="fullHours">Full-time</button></div><div class=quality><button id=hq role=switch><span class=track></span>'+icon('star')+'High quality</button><button id=why aria-label="Quality criteria">'+icon('info')+'</button></div>'
+filters.innerHTML=[['pin','All cities','Vienna','Innsbruck'],['pen','All disciplines','Graphic design','Illustration','UX design'],['level','All levels','Internship','Junior','Mid-level','Senior','Lead','Not specified']].map(([i,...a])=>'<label>'+icon(i)+'<select aria-label="'+(i==='level'?'Seniority level':a[0])+'">'+a.map(v=>'<option>'+v+'</option>').join('')+'</select>'+icon('down')+'</label>').join('')+'<div class="hours" role="group" aria-label="Working hours"><button id="anyHours">All hours</button><button id="partHours">Part-time</button><button id="fullHours">Full-time</button></div><div class=quality><button id=hq role=switch><span class=track></span>'+icon('star')+'High quality</button><button id=why aria-label="Quality criteria">'+icon('info')+'</button></div>'
 const hq=document.getElementById("hq"),why=document.getElementById("why")
 const selects=[...document.querySelectorAll('select')]
 function show(html){content.innerHTML=html;modal.showModal();modal.scrollTop=0}
@@ -69,9 +69,10 @@ list.innerHTML=''
 let count=0, shown=0
 const pending=[]
 jobs.map(row=>({row,a:assess(row,jobs)})).sort((x,y)=>quality?y.a.score-x.a.score:0).forEach(({row,a})=>{
-let [title,co,city,type,pay,field,,logo,bg,color,desc,url,weekly]=row
+let [title,co,city,type,pay,field,,logo,bg,color,desc,url,weekly,level,levelNote]=row
 let good=a.high
-let [c,d]=selects
+let [c,d,seniority]=selects
+if(seniority.selectedIndex&&!level.split(" / ").includes(seniority.value))return
 if(only&&!marks.has(url)||quality&&!good||c.selectedIndex&&city!==c.value||d.selectedIndex&&!(field & (1<<(d.selectedIndex-1)))||hours&&!type.toLowerCase().includes(hours.toLowerCase()))return
 count++
 pending.push(()=>{
@@ -80,12 +81,12 @@ let mark='<div class=logo style="background:'+bg+';color:'+color+'">'+logo+'</di
 let badge='<span class="badge '+(good?'':'regular')+'">'+(good?icon('star')+'High quality · ':'')+a.score+'/100</span>'
 if(fresh.includes(url))badge='<span class="badge" style="background:#baf3da" title="Added in the latest check">New</span>'+badge
 const schedule=type.toLowerCase().includes('part-time')?'<span class="weekly">'+(weekly||'Hours not listed')+'</span>':''
-let info='<div class=meta><strong>'+co+'</strong>'+[['pin',city],['bag',type],['cash',pay]].map(([k,v])=>v?'<span>'+icon(k)+v+(k==='bag'?schedule:'')+'</span>':'').join('')+'</div>'
+let info='<div class=meta><strong>'+co+'</strong>'+[['pin',city],['level',level==='Not specified'?'Level not specified':level],['bag',type],['cash',pay]].map(([k,v])=>v?'<span>'+icon(k)+v+(k==='bag'?schedule:'')+'</span>':'').join('')+'</div>'
 if(a.included)info=info.replace('</strong>','</strong><span class="stars" title="Employee satisfaction on kununu">★ '+a.review.score.toFixed(1)+' / 5 · kununu</span>')
 card.innerHTML=mark+'<div class=details><div class=line><button class=title>'+title+'</button>'+badge+'</div>'+info+(good?'<div class="reason">'+a.reason+'</div>':'')+'</div><button class=save aria-label="Save '+title+'" aria-pressed="'+marks.has(url)+'">'+icon('mark')+'</button>'+icon('arrow')
 card.onclick=e=>{
 if(e.target.closest('.save')){marks.has(url)?marks.delete(url):marks.add(url);localStorage.formwork=JSON.stringify([...marks]);if(only)render(shown);else{e.target.closest('.save').setAttribute('aria-pressed',marks.has(url));saved.querySelector('.count').textContent=marks.size}return}
-show(mark+'<h2>'+title+'</h2>'+info+'<p>'+desc+'</p>'+badge+'<a target=_blank rel=noopener href="'+url+'">View listing & apply '+icon('arrow')+'</a>'+breakdown(a))
+show(mark+'<h2>'+title+'</h2>'+info+(levelNote?'<p class="level-note"><b>Experience</b> · '+levelNote+'</p>':'')+'<p>'+desc+'</p>'+badge+'<a target=_blank rel=noopener href="'+url+'">View listing & apply '+icon('arrow')+'</a>'+breakdown(a))
 }
 list.append(card)
 })
@@ -121,4 +122,4 @@ const groups=[
  ['Employer career pages',[
  ['JOIN','join.com'],['Personio','www.personio.com']]]
 ]
-document.getElementById('sources').onclick=()=>show('<h2>Where we search</h2><p>Every morning around 08:00 Vienna time, the search looks for design jobs in Vienna and Innsbruck in English and German. These are our regular sources. Access varies, and some listings require a sign-in.</p>'+groups.map(([name,links])=>'<section class="directory"><h3>'+name+'</h3>'+links.map(([site,host])=>'<a class="example" target="_blank" rel="noopener noreferrer" href="https://'+host+'">'+site+'</a>').join('')+'</section>').join('')+'<p>We also check companies’ own hiring pages. When a job appears on several sites, we keep one listing and prefer a direct application link.</p><h3>Employee reviews</h3><p><a class="example" target="_blank" rel="noopener noreferrer" href="https://www.kununu.com/at">kununu</a> supplies the employer ratings. Open a job to see the review count, source and scoring details.</p>')
+document.getElementById('sources').onclick=()=>show('<h2>Where we search</h2><p>Every morning around 08:00 Vienna time, the search looks for design jobs in Vienna and Innsbruck in English and German. These are our regular sources. Access varies, and some listings require a sign-in.</p>'+groups.map(([name,links])=>'<section class="directory"><h3>'+name+'<small>'+links.length+'</small></h3>'+links.map(([site,host])=>'<a class="example" target="_blank" rel="noopener noreferrer" href="https://'+host+'">'+site+icon('arrow')+'</a>').join('')+'</section>').join('')+'<p>We also check companies’ own hiring pages. When a job appears on several sites, we keep one listing and prefer a direct application link.</p><h3>Employee reviews</h3><p><a class="example" target="_blank" rel="noopener noreferrer" href="https://www.kununu.com/at">kununu</a> supplies the employer ratings. Open a job to see the review count, source and scoring details.</p>')
