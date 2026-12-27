@@ -35,7 +35,17 @@ $('home').onclick=reset
 $('filters').onchange=()=>render()
 $('quoted').onclick=()=>{quoted=!quoted;render()}
 $('saved').onclick=()=>{only=!only;render()}
-$('sources').onclick=()=>show('<h2>Worldwide illustration work</h2><p>We look for paid comic and illustration projects that explicitly invite remote applications worldwide. We check client briefs and studio hiring pages, and exclude region-limited jobs, unpaid collaborations and portfolio directories.</p><h3>Current sources</h3>'+[...new Set(jobs.map(j=>j.source))].map(s=>'<p>'+esc(s)+' · '+jobs.filter(j=>j.source===s).length+' listings</p>').join('')+'<p>Each project links to its original brief. A platform account may be required. Confirm availability, deadlines, payment and usage rights with the client before starting.</p>')
+const directories=[
+ ['Twine','www.twine.net/jobs/illustrator'],['Work With Indies','www.workwithindies.com'],['Remotive','remotive.com'],['Upwork','www.upwork.com/freelance-jobs/illustration/'],
+ ['ArtStation','www.artstation.com/jobs'],['GameJobs','gamejobs.co'],['Hitmarker','hitmarker.net/jobs'],['Dribbble','dribbble.com/jobs'],['Behance','www.behance.net/joblist'],['GlobalComix','globalcomix.com/talent/projects/'],['Comics Jobs','comics-jobs.com'],['Freelancer','www.freelancer.com/jobs/illustration/'],['Contra','contra.com'],['We Work Remotely','weworkremotely.com']
+]
+$('sources').onclick=()=>{
+ const counts=new Map()
+ for(const job of jobs)counts.set(job.source,(counts.get(job.source)||0)+1)
+ const links=present=>directories.filter(([name])=>counts.has(name)===present).map(([name,url])=>'<a class="example" target="_blank" rel="noopener noreferrer" href="https://'+url+'">'+name+(present?' · '+counts.get(name):'')+icon('arrow')+'</a>').join('')
+ const direct=[...counts].filter(([name])=>!directories.some(([s])=>s===name)).map(([name,n])=>esc(name)+' · '+n).join(', ')
+ show('<h2>Worldwide illustration work</h2><p>We look for paid projects that explicitly accept remote applicants worldwide. Each card names its source and links to the original brief.</p><section class="directory"><h3>On the board now</h3>'+links(true)+(direct?'<p>'+direct+'</p>':'')+'</section><section class="directory"><h3>Also in the daily search</h3>'+links(false)+'</section><p>We also look at publisher, studio and client websites. Coverage depends on public access. Confirm availability, fees and usage rights with the client.</p>')
+}
 function header(){
  for(const [id,value] of categories)$(id).setAttribute('aria-pressed',category===value)
  $('saved').innerHTML=icon('mark')+(only?'All jobs':'Saved jobs')+' <span class="count">'+jobs.filter(j=>marks.has(j.url)).length+'</span>'
@@ -46,7 +56,7 @@ function card(job){
  const article=document.createElement('article')
  const tag='<span class="badge regular">'+esc(format)+'</span>'+(fresh.includes(url)?'<span class="badge">New</span>':'')
  const stamp='<div class="logo panelInk" aria-hidden="true">'+icon(job.group==='Comics'?'book':'pen')+'</div>'
- const meta='<div class="meta"><strong>'+esc(client)+'</strong><span>'+icon('pin')+'Remote worldwide</span><span>'+icon('cash')+esc(pay||payment+' · rate not listed')+'</span><span>'+icon('level')+esc(level)+'</span></div>'
+ const meta='<div class="meta"><strong>'+esc(client)+'</strong><span class="origin">'+esc(source)+'</span><span>'+icon('pin')+'Remote worldwide</span><span>'+icon('cash')+esc(pay||(payment==='Open to offers'?payment:payment+' · rate not listed'))+'</span><span>'+icon('level')+esc(level)+'</span></div>'
  const timing='<div class="scope">'+icon('time')+esc(scope)+'</div>'
  article.innerHTML=stamp+'<div class="details"><div class="line"><button class="title">'+esc(title)+'</button>'+tag+'</div>'+meta+timing+'</div><button class="save" aria-label="Save '+esc(title)+'" aria-pressed="'+marks.has(url)+'">'+icon('mark')+'</button>'+icon('arrow')
  article.onclick=e=>{

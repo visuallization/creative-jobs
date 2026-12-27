@@ -28,6 +28,7 @@ export function verifyComics({jobs,checked,fresh,revision}){
  const fields=['title','client','format','payment','pay','level','scope','details','terms','source','url']
  if(!Number.isInteger(revision)||!/^\d{4}-\d{2}-\d{2}$/.test(checked)||!Array.isArray(jobs)||!Array.isArray(fresh))throw Error('Invalid comics snapshot')
  for(const job of jobs){
+  if(fields.some(k=>/manga/i.test(job[k])))throw Error('Remove manga listings before publishing')
   if(!['Comics','Illustration'].includes(job.group)||fields.some(k=>typeof job[k]!=='string'||job[k].length>1500||(!job[k].trim()&&!['pay','terms'].includes(k)))||!URL.canParse(job.url)||new URL(job.url).protocol!=='https:')throw Error('Invalid comic project')
  }
  const urls=new Set(jobs.map(j=>j.url))

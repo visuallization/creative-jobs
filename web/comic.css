@@ -46,3 +46,8 @@ body.ink{background:#fffaf0;color:#191715}
 .ink .filters{padding:20px 0}
 @media(max-width:600px){.artTypes{gap:7px;margin-top:18px}.artTypes button{font-size:13px;flex:auto;padding:9px 5px}.ink .hero p{font-size:13px}.ink .filters{padding:16px 0}}
 @media(max-width:365px){.boards a{font-size:11px;padding-inline:0}.artTypes button{font-size:12px}}
+
+.ink .origin{background:#e2f6ef;color:#194a40;padding:3px 8px;border-radius:4px;font-size:13px;font-weight:600}
+.ink .directory a.example{color:#191715;background:#fff2bf;border-color:#dfa944;border-radius:4px}
+.ink .directory a.example:hover{background:#ffda54}
+.ink .directory a.example svg{color:inherit}

@@ -1,7 +1,147 @@
 {
-  "revision": 2,
+  "revision": 3,
   "checked": "2026-12-23",
   "jobs": [
+    {
+      "group": "Illustration",
+      "title": "Asset illustrator for children’s animation",
+      "client": "Bored Panda",
+      "format": "Animation",
+      "payment": "Per artwork",
+      "pay": "US$7.50–75 / illustration",
+      "level": "Senior",
+      "scope": "Contract · 2+ years of children’s illustration",
+      "details": "Draw cartoon characters, props and sets for a preschool animation team. Show vector drawing skills, consistent character turnarounds and familiarity with cut-out animation.",
+      "terms": "Payment varies by asset complexity.",
+      "source": "Remotive",
+      "url": "https://remotive.com/remote/jobs/design/senior-asset-illustrator-6967514"
+    },
+    {
+      "group": "Illustration",
+      "title": "Fantasy adventure interior illustrator",
+      "client": "Independent client",
+      "format": "Game art",
+      "payment": "Fixed price",
+      "pay": "US$1,500–3,000 budget",
+      "level": "Intermediate",
+      "scope": "Full-time contract · delivery in March 2027",
+      "details": "Illustrate dungeon encounters for a tabletop adventure. The client needs scenes combining characters, monsters and environments in colour and monochrome, at three page sizes.",
+      "terms": "",
+      "source": "Twine",
+      "url": "https://www.twine.net/projects/b9xlj0-its-interior-art-for-a-dungeons-and-dragons-rpg-adventure-comic-illustrator-remote-job"
+    },
+    {
+      "group": "Illustration",
+      "title": "Visual novel character artist",
+      "client": "First Bite Games",
+      "format": "Game art",
+      "payment": "Freelance",
+      "pay": "",
+      "level": "Experienced",
+      "scope": "January 2027 start · monthly invoicing",
+      "details": "Create character sprites, outfit variations, poses and expressions for a supernatural dark comedy. Match an existing semi-realistic palette and share progress on Discord.",
+      "terms": "Applicants must be 18 or older and comfortable with mature themes. Selected candidates receive a paid test. No AI art.",
+      "source": "Work With Indies",
+      "url": "https://www.workwithindies.com/careers/first-bite-games-sprite-artist"
+    },
+    {
+      "group": "Illustration",
+      "title": "Children’s watercolour illustrator",
+      "client": "Independent client",
+      "format": "Books",
+      "payment": "Open to offers",
+      "pay": "",
+      "level": "Junior",
+      "scope": "Children’s book · scope to be confirmed",
+      "details": "Paint watercolour illustrations for a children’s book. The author will share the story and detailed deliverables with applicants. Ask for the page count before quoting.",
+      "terms": "",
+      "source": "Twine",
+      "url": "https://www.twine.net/projects/b9y3p0-searching-childrens-book-watercolour-illustrator-book-illustrator-remote-job"
+    },
+    {
+      "group": "Comics",
+      "title": "Superhero comic artist for Coop",
+      "client": "Independent client",
+      "format": "Comic book",
+      "payment": "Fixed price",
+      "pay": "US$2,000 budget",
+      "level": "Unspecified",
+      "scope": "21 story pages and a back cover",
+      "details": "Complete the remaining art or redraw the issue using the supplied script and sketches. Eight pages are already finished. The story follows a superhero whose powers change with her mental health.",
+      "terms": "The commission depends on the prior artist’s agreement ending. Payment is due only after the client approves all finished art.",
+      "source": "Twine",
+      "url": "https://www.twine.net/projects/b9xs40-urgent-comic-book-artist-for-superhero-story-comic-illustrator-remote-job"
+    },
+    {
+      "group": "Illustration",
+      "title": "Hand-drawn portrait artist",
+      "client": "By Hand Portraits",
+      "format": "Portraits",
+      "payment": "Per artwork",
+      "pay": "US$45–85 / portrait",
+      "level": "Entry level",
+      "scope": "24-hour turnaround · ongoing commissions",
+      "details": "Draw people, pets or homes from photographs. Submit recent samples and a short process clip. The fee depends on the number of subjects.",
+      "terms": "The initial rush dates have passed. Confirm ongoing assignments. Each commission requires a process video and a high-resolution scan. No tracing, filters or AI.",
+      "source": "Twine",
+      "url": "https://www.twine.net/projects/b9y4u0-urgent-hand-painted-hand-drawn-custom-portrait-artists-24-hour-turnaround-ongoing-illustrator-remote-job"
+    },
+    {
+      "group": "Illustration",
+      "title": "Nigerian history book illustrator & designer",
+      "client": "Independent client",
+      "format": "Books",
+      "payment": "Open to offers",
+      "pay": "",
+      "level": "Intermediate",
+      "scope": "16–20 pages · first book in a series",
+      "details": "Create an illustrated introduction to Nigerian history for children aged four to seven. The project includes editing, layout and publication files. Small teams can apply.",
+      "terms": "Quote for a paid sample. The author requires editable files and copyright assignment upon payment. No generative AI.",
+      "source": "Twine",
+      "url": "https://www.twine.net/projects/b9yhu0-end-to-end-book-design-review-and-publishing-book-illustrator-remote-job"
+    },
+    {
+      "group": "Comics",
+      "title": "Cinematic comic book illustrator",
+      "client": "Independent client",
+      "format": "Comic book",
+      "payment": "Open to offers",
+      "pay": "",
+      "level": "Expert",
+      "scope": "Sequential art · page count not listed",
+      "details": "Adapt the client’s cinematic imagery and character concepts into a consistent visual style for a comic book. Confirm deliverables and fees with the client.",
+      "terms": "",
+      "source": "Twine",
+      "url": "https://www.twine.net/projects/b9xsc0-searching-comic-book-illustrator-for-cinematic-art-and-characters-comic-illustrator-remote-job"
+    },
+    {
+      "group": "Illustration",
+      "title": "Music single cover artist",
+      "client": "Independent client",
+      "format": "Cover art",
+      "payment": "Open to offers",
+      "pay": "",
+      "level": "Unspecified",
+      "scope": "A few hours · upcoming singles",
+      "details": "Create cover illustrations for a musician’s upcoming releases. Confirm the number of covers and usage rights before quoting.",
+      "terms": "",
+      "source": "Twine",
+      "url": "https://www.twine.net/projects/b9y9p0-urgent-cover-artwork-for-upcoming-singles-illustrator-remote-job"
+    },
+    {
+      "group": "Illustration",
+      "title": "Poetry collection illustrator",
+      "client": "Independent client",
+      "format": "Books",
+      "payment": "Open to offers",
+      "pay": "",
+      "level": "Expert",
+      "scope": "20–25 illustrations",
+      "details": "Create a series of light, whimsical images for English-language poems. Watercolour is welcome and the author is open to other approaches.",
+      "terms": "",
+      "source": "Twine",
+      "url": "https://www.twine.net/projects/b9xmw0-searching-illustrator-for-english-language-poetry-book-book-illustrator-remote-job"
+    },
     {
       "title": "Adventure comic penciler",
       "client": "Studio Segalovitz",
@@ -29,20 +169,6 @@
       "terms": "Shortlisted candidates complete a paid trial.",
       "source": "Upwork",
       "url": "https://www.upwork.com/freelance-jobs/apply/Medical-Illustrator-Animation-Designer-Health-Education-Explainers_~022124035084859472994/"
-    },
-    {
-      "title": "Manga artist for Japanese publishers",
-      "client": "Mangatari",
-      "format": "Manga",
-      "payment": "Per page",
-      "pay": "From ¥6,000 / finished page",
-      "level": "Unspecified",
-      "scope": "Romance brief · 24–36 pages/episode",
-      "details": "Choose a current brief. Send finished digital black-and-white manga pages with screentones, read right to left. Japanese fluency is optional. The example romance series offers ¥6,000 per page for finished art or ¥7,000 for solo production, tax included.",
-      "terms": "Rates vary by brief. Selection work, including concept and character proposals, is unpaid. No AI-generated pages.",
-      "source": "Mangatari",
-      "url": "https://www.mangatari.co.jp/en/work/",
-      "group": "Comics"
     },
     {
       "group": "Illustration",
@@ -85,20 +211,6 @@
       "terms": "The client supplies an AI-assisted reference. Final art must be hand-drawn. Full commercial rights requested.",
       "source": "Upwork",
       "url": "https://www.upwork.com/freelance-jobs/apply/Hand-Drawn-Portraits-People-Spice-Illustrations-for-Food-Packaging_~022133416719365729668/"
-    },
-    {
-      "title": "Webtoon artist for a first chapter",
-      "client": "Independent client",
-      "format": "Webtoon",
-      "payment": "Hourly",
-      "pay": "",
-      "level": "Expert",
-      "scope": "Under 30 h/week · 3–6 months",
-      "details": "Turn a completed script into the opening chapter of a webtoon. The client will negotiate the hourly rate. Further chapters depend on the first commission.",
-      "terms": "",
-      "source": "Upwork",
-      "url": "https://www.upwork.com/freelance-jobs/apply/Manga-Comic-artist-wanted-for-finished-script_~022134048812566820320/",
-      "group": "Comics"
     },
     {
       "group": "Illustration",
@@ -171,20 +283,6 @@
       "url": "https://www.upwork.com/freelance-jobs/apply/Illustrator-for-Playful-Bold-Brand-Illustrations-Graza-style_~022130213391648144114/"
     },
     {
-      "title": "Manga artist for ongoing stories",
-      "client": "Independent client",
-      "format": "Manga",
-      "payment": "Hourly",
-      "pay": "",
-      "level": "Expert",
-      "scope": "Over 30 h/week · 6+ months",
-      "details": "Draw characters, plan storyboards and illustrate manga panels across multiple assignments. The client wants consistent designs and reliable delivery.",
-      "terms": "",
-      "source": "Upwork",
-      "url": "https://www.upwork.com/freelance-jobs/apply/Manga-Artist-for-Ongoing-Projects_~022131024826688691896/",
-      "group": "Comics"
-    },
-    {
       "group": "Illustration",
       "title": "Hand-drawn book cover artist",
       "client": "Independent client",
@@ -225,20 +323,6 @@
       "terms": "No generative AI. The platform lists US$50 but the client requests your own commission rate. Confirm the scope before starting.",
       "source": "Upwork",
       "url": "https://www.upwork.com/freelance-jobs/apply/Digital-Artist-Illustrator_~022134817452944131115/"
-    },
-    {
-      "title": "Action manga character artist",
-      "client": "Independent client",
-      "format": "Manga",
-      "payment": "Paid test",
-      "pay": "US$100 test only",
-      "level": "Intermediate",
-      "scope": "Character sheets and combat scenes",
-      "details": "Draw original fighters and action sequences for a fantasy manga. Submit character art, consecutive pages and separate rates for design, line work and finished pages.",
-      "terms": "The budget covers the test only. The client requires broad commercial rights and permission for AI-assisted changes and generation of additional artwork.",
-      "source": "Upwork",
-      "url": "https://www.upwork.com/freelance-jobs/apply/Manga-Artist-Wanted-Original-Character-Designs-Dynamic-Action-Scenes-Long-Term-Paid-Project_~022133382602934257583/",
-      "group": "Comics"
     },
     {
       "group": "Illustration",
@@ -297,5 +381,16 @@
       "url": "https://www.upwork.com/freelance-jobs/apply/Children-Book-Illustrator_~022127898831171081847/"
     }
   ],
-  "fresh": []
+  "fresh": [
+    "https://remotive.com/remote/jobs/design/senior-asset-illustrator-6967514",
+    "https://www.twine.net/projects/b9xlj0-its-interior-art-for-a-dungeons-and-dragons-rpg-adventure-comic-illustrator-remote-job",
+    "https://www.workwithindies.com/careers/first-bite-games-sprite-artist",
+    "https://www.twine.net/projects/b9y3p0-searching-childrens-book-watercolour-illustrator-book-illustrator-remote-job",
+    "https://www.twine.net/projects/b9xs40-urgent-comic-book-artist-for-superhero-story-comic-illustrator-remote-job",
+    "https://www.twine.net/projects/b9y4u0-urgent-hand-painted-hand-drawn-custom-portrait-artists-24-hour-turnaround-ongoing-illustrator-remote-job",
+    "https://www.twine.net/projects/b9yhu0-end-to-end-book-design-review-and-publishing-book-illustrator-remote-job",
+    "https://www.twine.net/projects/b9xsc0-searching-comic-book-illustrator-for-cinematic-art-and-characters-comic-illustrator-remote-job",
+    "https://www.twine.net/projects/b9y9p0-urgent-cover-artwork-for-upcoming-singles-illustrator-remote-job",
+    "https://www.twine.net/projects/b9xmw0-searching-illustrator-for-english-language-poetry-book-book-illustrator-remote-job"
+  ]
 }
