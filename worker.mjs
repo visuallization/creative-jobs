@@ -4,7 +4,7 @@ function valid(r){
  if(!Array.isArray(r)||r.length!==12)return false
  const [title,company,city,type,pay,field,quality,logo,bg,color,description,url]=r
  return r.every((v,i)=>[5,6].includes(i)||typeof v==='string'&&v.length<1800&&!/[<>]/.test(v))&&
- title&&company&&description&&['Vienna','Innsbruck'].includes(city)&&[1,2,3].includes(field)&&[0,1].includes(quality)&&(!quality||type&&pay)&&
+ title&&company&&description&&['Vienna','Innsbruck'].includes(city)&&[1,2,3,4,5,6,7].includes(field)&&[0,1].includes(quality)&&(!quality||type&&pay)&&
  [bg,color].every(c=>/^(#[0-9a-f]{6}|white|black)$/i.test(c))&&/^https:\/\/[^"'<>\s\\]+$/.test(url)&&URL.canParse(url)
 }
 const identity=r=>r.slice(0,3).join('|').toLowerCase().replace(/[^a-z0-9äöüß]/g,'')
