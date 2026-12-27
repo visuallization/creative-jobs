@@ -31,7 +31,7 @@ const paths={pin:'M20 10Q20 15 12 22Q4 15 4 10A8 8 0 1 1 20 10M15 10a3 3 0 1 0-6
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>'
 let marks=new Set(JSON.parse(localStorage.formwork||'[]')),only=false,quality=false
 if(marks.delete('https://www.karriere.at/jobs/10038234')){marks.add('https://www.veritas.at/offene-stellen');localStorage.formwork=JSON.stringify([...marks])}
-filters.innerHTML=[['pin','All cities','Vienna','Innsbruck'],['pen','All disciplines','Graphic design','Illustration','UX design'],['bag','All job types','Full-time','Part-time']].map(([i,...a])=>'<label>'+icon(i)+'<select aria-label="'+a[0]+'">'+a.map(v=>'<option>'+v+'</option>').join('')+'</select>'+icon('down')+'</label>').join('')+'<div class=quality><button id=hq role=switch><span class=track></span>'+icon('star')+'High quality</button><button id=why aria-label="Quality criteria">'+icon('info')+'</button></div>'
+filters.innerHTML=[['pin','All cities','Vienna','Innsbruck'],['pen','All disciplines','Graphic design','Illustration','UX design']].map(([i,...a])=>'<label>'+icon(i)+'<select aria-label="'+a[0]+'">'+a.map(v=>'<option>'+v+'</option>').join('')+'</select>'+icon('down')+'</label>').join('')+'<div class="hours" role="group" aria-label="Working hours"><button id="anyHours">All hours</button><button id="partHours">Part-time</button><button id="fullHours">Full-time</button></div><div class=quality><button id=hq role=switch><span class=track></span>'+icon('star')+'High quality</button><button id=why aria-label="Quality criteria">'+icon('info')+'</button></div>'
 const hq=document.getElementById("hq"),why=document.getElementById("why")
 const selects=[...document.querySelectorAll('select')]
 function show(html){content.innerHTML=html;modal.showModal();modal.scrollTop=0}
@@ -47,7 +47,11 @@ function employee(a){
 function breakdown(a){
  return '<section class="analysis"><h2>Overall score · '+a.score+'/100</h2>'+employee(a)+'<h2>Design score · '+a.base+'/100</h2><p>'+(a.unknown?a.unknown+' points unverified. Missing details can lower the score.':'All six factors have supporting evidence.')+'</p>'+a.parts.map((p,i)=>'<div class="factor"><b>'+p.label+'</b><strong>'+(p.points===null?'Unknown':p.points+' / '+p.weight)+'</strong><meter min="0" max="'+p.weight+'" value="'+(p.points||0)+'"></meter><span>'+(p.note||'No verified details for this factor.')+(i===1&&a.sample?' <a class="example" target="_blank" rel="noopener noreferrer" href="'+a.sample+'">View work</a>':'')+'</span></div>').join('')+method+'</section>'
 }
-function reset(){selects.forEach(s=>s.selectedIndex=0);only=quality=false;render()}
+const hourOptions=['','Part-time','Full-time']
+const hourButtons=['anyHours','partHours','fullHours'].map(id=>document.getElementById(id))
+let hours=''
+hourButtons.forEach((button,i)=>button.onclick=()=>{hours=hourOptions[i];render()})
+function reset(){hours='';selects.forEach(s=>s.selectedIndex=0);only=quality=false;render()}
 home.onclick=reset;filters.onchange=()=>render();hq.onclick=()=>{quality=!quality;render()};saved.onclick=()=>{only=!only;render()}
 const more=document.getElementById('more')
 const batch=8
@@ -60,14 +64,15 @@ appendNext=null
 displayDate()
 saved.innerHTML=icon('mark')+(only?'All jobs':'Saved jobs')+' <span class=count>'+marks.size+'</span>'
 hq.setAttribute('aria-checked',quality)
+hourButtons.forEach((button,i)=>button.setAttribute('aria-pressed',hours===hourOptions[i]))
 list.innerHTML=''
 let count=0, shown=0
 const pending=[]
 jobs.map(row=>({row,a:assess(row,jobs)})).sort((x,y)=>quality?y.a.score-x.a.score:0).forEach(({row,a})=>{
 let [title,co,city,type,pay,field,,logo,bg,color,desc,url]=row
 let good=a.high
-let [c,d,t]=selects
-if(only&&!marks.has(url)||quality&&!good||c.selectedIndex&&city!==c.value||d.selectedIndex&&!(field & (1<<(d.selectedIndex-1)))||t.selectedIndex&&!type.includes(t.value))return
+let [c,d]=selects
+if(only&&!marks.has(url)||quality&&!good||c.selectedIndex&&city!==c.value||d.selectedIndex&&!(field & (1<<(d.selectedIndex-1)))||hours&&!type.toLowerCase().includes(hours.toLowerCase()))return
 count++
 pending.push(()=>{
 let card=document.createElement('article')
